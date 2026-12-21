@@ -4,7 +4,20 @@
  */
 ?>
 <section class="cta" id="cta" aria-labelledby="cta-title" data-reveal>
-  <img class="cta__img" src="<?php echo abr_asset( 'img/photos/contacts-omsk.jpg' ); ?>" alt="" width="1400" height="800" loading="lazy" decoding="async" aria-hidden="true" data-parallax>
+  <?php
+  // фон, для скринридера скрыт
+  echo abr_home_image(
+    'cta_photo',
+    array(
+      'class'         => 'cta__img',
+      'alt'           => '',
+      'sizes'         => '(max-width: 680px) 200vw, 100vw',
+      'loading'       => 'lazy',
+      'aria-hidden'   => 'true',
+      'data-parallax' => '',
+    )
+  );
+  ?>
   <div class="container cta__inner">
     <div class="cta__text">
       <span class="eyebrow eyebrow_light">Первая консультация</span>

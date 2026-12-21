@@ -76,3 +76,10 @@ function abr_stat_html( $value ) {
 
 	return esc_html( $value );
 }
+
+// фото главной из медиатеки, с srcset; alt — из медиатеки
+function abr_home_image( $name, $attr = array() ) {
+	$id = (int) abr_home( $name );
+
+	return $id ? wp_get_attachment_image( $id, 'full', false, $attr ) : '';
+}

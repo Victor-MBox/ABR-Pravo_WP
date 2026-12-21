@@ -49,6 +49,18 @@
             "new_lines": ""
         },
         {
+            "key": "field_abr_home_hero_photo",
+            "label": "Фото",
+            "name": "hero_photo",
+            "type": "image",
+            "instructions": "Горизонтальное, от 1200 px по ширине. Описание для alt берётся из медиатеки",
+            "required": 0,
+            "return_format": "id",
+            "library": "all",
+            "preview_size": "medium",
+            "mime_types": "jpg, jpeg, png, webp"
+        },
+        {
             "key": "field_abr_home_tab_2",
             "label": "Цифры",
             "name": "",
@@ -111,6 +123,18 @@
             "type": "text",
             "instructions": "",
             "required": 0
+        },
+        {
+            "key": "field_abr_home_approach_photo",
+            "label": "Фото",
+            "name": "approach_photo",
+            "type": "image",
+            "instructions": "Вертикальное, от 1000 px по ширине",
+            "required": 0,
+            "return_format": "id",
+            "library": "all",
+            "preview_size": "medium",
+            "mime_types": "jpg, jpeg, png, webp"
         },
         {
             "key": "field_abr_home_approach_list",
@@ -351,6 +375,18 @@
             "new_lines": ""
         },
         {
+            "key": "field_abr_home_cta_photo",
+            "label": "Фон",
+            "name": "cta_photo",
+            "type": "image",
+            "instructions": "Горизонтальное, от 1400 px по ширине",
+            "required": 0,
+            "return_format": "id",
+            "library": "all",
+            "preview_size": "medium",
+            "mime_types": "jpg, jpeg, png, webp"
+        },
+        {
             "key": "field_abr_home_tab_11",
             "label": "Контакты",
             "name": "",
@@ -387,5 +423,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1797858688
+    "modified": 1797859232
 }

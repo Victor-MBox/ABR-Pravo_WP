@@ -138,6 +138,20 @@ if ( ! get_option( 'page_on_front' ) ) {
 	update_option( 'page_on_front', $home_id );
 }
 
+// фото главной в медиатеку, заполненные поля не трогаем
+$home_id = (int) get_option( 'page_on_front' );
+
+foreach ( $data['home_photos'] as $name => $photo ) {
+	if ( get_field( $name, $home_id ) ) {
+		continue;
+	}
+
+	$image_id = abr_seed_file( 'photos/' . $photo['file'], $home_id );
+
+	update_post_meta( $image_id, '_wp_attachment_image_alt', $photo['alt'] );
+	update_field( 'field_abr_home_' . $name, $image_id, $home_id );
+}
+
 // страницы документов, текст из files/pages
 $pages = array(
 	'privacy' => 'Политика конфиденциальности',

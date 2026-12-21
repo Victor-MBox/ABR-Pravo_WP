@@ -1,5 +1,5 @@
 временные фото с unsplash (лицензия: https://unsplash.com/license)
-заменить на снимки заказчика с теми же именами файлов
+на сайте меняются в медиатеке: «Страницы → Главная», поля с фото
 
 approach-office.jpg    https://unsplash.com/photos/ornate-wooden-desk-with-lamp-and-antique-chair-7Xb8bmF6RXs
 cta-consult.jpg        https://unsplash.com/photos/a-man-and-woman-sitting-at-a-table-with-a-laptop-M5k978V3qBc

@@ -40,7 +40,18 @@
   </div>
 
   <figure class="hero__media">
-    <img src="<?php echo abr_asset( 'img/photos/cta-consult.jpg' ); ?>" alt="Юрист на консультации с&nbsp;клиентом" width="1200" height="1000" fetchpriority="high" decoding="async">
+    <?php
+    // первое фото на экране: без lazy, с приоритетом
+    // sizes с запасом: фото режется по высоте (cover)
+    echo abr_home_image(
+      'hero_photo',
+      array(
+        'sizes'         => '(max-width: 1024px) 100vw, 75vw',
+        'loading'       => false,
+        'fetchpriority' => 'high',
+      )
+    );
+    ?>
   </figure>
 
   <aside class="hero__quick" aria-labelledby="hq-title" data-hero style="--d:400">
