@@ -30,6 +30,8 @@ function abr_enqueue_assets() {
 		'abrData',
 		array(
 			'assetsUrl' => $uri . '/',
+			'services'  => abr_services_data(),
+			'letters'   => abr_letters_data(),
 		)
 	);
 }

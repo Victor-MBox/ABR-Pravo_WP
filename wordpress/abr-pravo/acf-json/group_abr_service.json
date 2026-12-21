@@ -1,0 +1,107 @@
+{
+    "key": "group_abr_service",
+    "title": "Услуга",
+    "fields": [
+        {
+            "key": "field_abr_service_icon",
+            "label": "Иконка",
+            "name": "icon",
+            "type": "select",
+            "instructions": "",
+            "required": 1,
+            "choices": {
+                "chat": "Диалог",
+                "doc": "Документ",
+                "mail": "Письмо",
+                "pen": "Перо",
+                "court": "Суд",
+                "layers": "Слои",
+                "shield": "Щит",
+                "coins": "Монеты",
+                "scale": "Весы",
+                "case": "Портфель",
+                "list": "Список",
+                "eye": "Глаз",
+                "file": "Файл",
+                "clock": "Часы"
+            },
+            "return_format": "value",
+            "default_value": "doc"
+        },
+        {
+            "key": "field_abr_service_card_text",
+            "label": "Текст на карточке",
+            "name": "card_text",
+            "type": "textarea",
+            "instructions": "",
+            "required": 1,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_abr_service_price_fiz",
+            "label": "Цена для физлиц",
+            "name": "price_fiz",
+            "type": "text",
+            "instructions": "Например: от 500 ₽",
+            "required": 0
+        },
+        {
+            "key": "field_abr_service_price_yur",
+            "label": "Цена для бизнеса",
+            "name": "price_yur",
+            "type": "text",
+            "instructions": "Например: от 1 000 ₽",
+            "required": 0
+        },
+        {
+            "key": "field_abr_service_lead",
+            "label": "Описание в окне",
+            "name": "lead",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 4,
+            "new_lines": ""
+        },
+        {
+            "key": "field_abr_service_includes",
+            "label": "Что входит",
+            "name": "includes",
+            "type": "textarea",
+            "instructions": "Каждый пункт с новой строки",
+            "required": 0,
+            "rows": 5,
+            "new_lines": ""
+        },
+        {
+            "key": "field_abr_service_prices",
+            "label": "Цены в окне",
+            "name": "prices",
+            "type": "textarea",
+            "instructions": "Строка: название ; физлицам ; бизнесу. Подпись мелким шрифтом — после |, например: от 3 000 ₽|за судодень",
+            "required": 0,
+            "rows": 4,
+            "new_lines": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "abr_service"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797860000
+}

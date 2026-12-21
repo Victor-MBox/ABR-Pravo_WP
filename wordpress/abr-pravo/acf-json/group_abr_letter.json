@@ -1,0 +1,99 @@
+{
+    "key": "group_abr_letter",
+    "title": "Письмо",
+    "fields": [
+        {
+            "key": "field_abr_letter_tag",
+            "label": "Итог дела",
+            "name": "tag",
+            "type": "text",
+            "instructions": "Метка на карточке",
+            "required": 1
+        },
+        {
+            "key": "field_abr_letter_place",
+            "label": "Город и суть (карточка)",
+            "name": "place",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_abr_letter_meta",
+            "label": "Город и суть (окно)",
+            "name": "meta",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_abr_letter_quote",
+            "label": "Цитата на карточке",
+            "name": "quote",
+            "type": "textarea",
+            "instructions": "Без кавычек",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_abr_letter_quotes",
+            "label": "Цитаты в окне",
+            "name": "quotes",
+            "type": "textarea",
+            "instructions": "Каждая цитата с новой строки, без кавычек",
+            "required": 0,
+            "rows": 8,
+            "new_lines": ""
+        },
+        {
+            "key": "field_abr_letter_sign",
+            "label": "Подпись",
+            "name": "sign",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_abr_letter_scan",
+            "label": "Скан письма",
+            "name": "scan",
+            "type": "image",
+            "instructions": "",
+            "required": 1,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_abr_letter_pdf",
+            "label": "Письмо в PDF",
+            "name": "pdf",
+            "type": "file",
+            "instructions": "",
+            "required": 0,
+            "return_format": "id",
+            "mime_types": "pdf",
+            "library": "all"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "abr_letter"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797860000
+}

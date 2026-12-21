@@ -11,6 +11,10 @@ function abr_setup() {
 	// <title> отдаёт wp
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'html5', array( 'script', 'style', 'search-form' ) );
+	add_theme_support( 'post-thumbnails' );
+
+	// скан письма на карточке
+	add_image_size( 'abr-letter', 560, 9999 );
 
 	register_nav_menus(
 		array(

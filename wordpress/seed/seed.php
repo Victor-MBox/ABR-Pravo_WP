@@ -1,0 +1,101 @@
+<?php
+/**
+ * начальное наполнение: услуги, вопросы, письма
+ * запуск: docker compose run --rm cli wp eval-file /seed/seed.php
+ */
+
+require_once ABSPATH . 'wp-admin/includes/file.php';
+require_once ABSPATH . 'wp-admin/includes/media.php';
+require_once ABSPATH . 'wp-admin/includes/image.php';
+
+if ( ! function_exists( 'update_field' ) ) {
+	WP_CLI::error( 'нужен плагин ACF' );
+}
+
+// повторный запуск не плодит дубли
+if ( get_posts( array( 'post_type' => array( 'abr_service', 'abr_faq', 'abr_letter' ), 'numberposts' => 1 ) ) ) {
+	WP_CLI::error( 'контент уже есть' );
+}
+
+$data = json_decode( file_get_contents( __DIR__ . '/data.json' ), true );
+
+// файл в медиатеку, вернёт id вложения
+function abr_seed_file( $file, $post_id ) {
+	$tmp = wp_tempnam( $file );
+	copy( __DIR__ . '/files/' . $file, $tmp );
+
+	$id = media_handle_sideload(
+		array(
+			'name'     => basename( $file ),
+			'tmp_name' => $tmp,
+		),
+		$post_id
+	);
+
+	return is_wp_error( $id ) ? 0 : $id;
+}
+
+// запись + поля acf, ключи вида field_abr_{группа}_{поле}
+function abr_seed_post( $type, $title, $order, $fields = array(), $content = '' ) {
+	$id = wp_insert_post(
+		array(
+			'post_type'    => 'abr_' . $type,
+			'post_status'  => 'publish',
+			'post_title'   => $title,
+			'post_content' => $content,
+			'menu_order'   => $order,
+		)
+	);
+
+	foreach ( $fields as $name => $value ) {
+		update_field( 'field_abr_' . $type . '_' . $name, $value, $id );
+	}
+
+	return $id;
+}
+
+foreach ( $data['services'] as $i => $item ) {
+	$id = abr_seed_post(
+		'service',
+		$item['title'],
+		$i,
+		array(
+			'icon'      => $item['icon'],
+			'card_text' => $item['card_text'],
+			'price_fiz' => $item['price_fiz'],
+			'price_yur' => $item['price_yur'],
+			'lead'      => $item['lead'],
+			'includes'  => implode( "\n", $item['includes'] ),
+			'prices'    => implode( "\n", $item['prices'] ),
+		)
+	);
+
+	if ( $item['photo'] ) {
+		set_post_thumbnail( $id, abr_seed_file( $item['photo'], $id ) );
+	}
+}
+
+foreach ( $data['faq'] as $i => $item ) {
+	abr_seed_post( 'faq', $item['question'], $i, array(), $item['answer'] );
+}
+
+foreach ( $data['letters'] as $i => $item ) {
+	$id = abr_seed_post(
+		'letter',
+		$item['company'],
+		$i,
+		array(
+			'tag'    => $item['tag'],
+			'place'  => $item['place'],
+			'meta'   => $item['meta'],
+			'quote'  => $item['quote'],
+			'quotes' => implode( "\n", $item['quotes'] ),
+			'sign'   => $item['sign'],
+		)
+	);
+
+	update_field( 'field_abr_letter_scan', abr_seed_file( 'letters/' . $item['scan'], $id ), $id );
+	update_field( 'field_abr_letter_pdf', abr_seed_file( 'docs/' . $item['pdf'], $id ), $id );
+}
+
+WP_CLI::success( 'готово' );
