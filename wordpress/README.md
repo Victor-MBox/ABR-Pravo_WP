@@ -1,0 +1,29 @@
+# АБР Право — тема WordPress
+
+Лендинг юридического центра, перенос статичной вёрстки (`../site`) на WordPress.
+
+## Запуск
+
+```
+cp .env.example .env
+docker compose up -d
+```
+
+- сайт — http://localhost:8080
+- phpMyAdmin — http://localhost:8081 (логин и пароль из `.env`)
+
+При первом входе пройти установку WordPress и включить тему «АБР Право» во «Внешний вид → Темы».
+
+Остановить: `docker compose down`. Удалить вместе с базой: `docker compose down -v`.
+
+## Структура
+
+```
+docker-compose.yml   wordpress + mariadb + phpmyadmin
+abr-pravo/           тема
+  style.css          шапка темы
+  functions.php      подключает файлы из inc/
+  front-page.php     главная
+  inc/               хелперы, подключение стилей и скриптов
+  assets/            css, js, шрифты, картинки, видео
+```
