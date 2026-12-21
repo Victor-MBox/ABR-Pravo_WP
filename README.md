@@ -7,6 +7,8 @@
 - [`site/`](site/) — статичная вёрстка: HTML, CSS, JS без сборки и `send.php` для заявок. Она сейчас работает на боевом домене;
 - [`wordpress/`](wordpress/) — та же вёрстка, перенесённая в тему WordPress, и Docker-окружение для локального запуска.
 
+Стек: PHP 8.3, WordPress 6, Advanced Custom Fields (бесплатная версия), SCSS, JS без фреймворков, Docker.
+
 ## Что на странице
 
 Одна страница: первый экран с ценами, цифры и клиенты, подход, услуги, этапы работы, прайс, юрист, благодарственные письма, вопросы и ответы, контакты с формой. Плюс окна: запись на консультацию, описание услуги, письмо целиком, видео, реквизиты, политика.
@@ -30,19 +32,42 @@ cp .env.example .env
 docker compose up -d
 ```
 
-Сайт откроется на http://localhost:8080, phpMyAdmin — на http://localhost:8081, перехваченные письма — на http://localhost:8025. Установка WordPress, тема, плагин и тестовое наполнение ставятся четырьмя командами wp-cli, они в [`wordpress/README.md`](wordpress/README.md).
+Дальше четыре команды wp-cli: установка WordPress, включение темы, плагин ACF и наполнение.
+
+```
+docker compose run --rm cli wp core install --url=http://localhost:8080 --title="АБР Право" --admin_user=admin --admin_password=admin --admin_email=admin@example.com --skip-email
+docker compose run --rm cli wp theme activate abr-pravo
+docker compose run --rm cli wp plugin install advanced-custom-fields --activate
+docker compose run --rm cli wp eval-file /seed/seed.php
+```
+
+Последняя создаёт услуги, прайс, вопросы, письма, главную с текстами и фото, страницы политики и согласия — иначе после установки получится пустая тема. Данные лежат в `wordpress/seed/`.
+
+- сайт — http://localhost:8080
+- админка — http://localhost:8080/wp-admin (логин и пароль из первой команды)
+- phpMyAdmin — http://localhost:8081
+- перехваченные письма — http://localhost:8025
+
+Подробнее про настройки почты, капчи и сборку стилей — в [`wordpress/README.md`](wordpress/README.md).
 
 ## Как устроена тема
 
 ```
-wordpress/abr-pravo/
-  functions.php        только подключает файлы из inc/
-  inc/                 настройки темы, типы записей, подключение стилей и скриптов
-  header.php, footer.php, front-page.php
-  template-parts/      секции главной, окна, форма
-  acf-json/            поля ACF
-  assets/scss/         исходники стилей
-  assets/css/main.css  сборка
+wordpress/
+  docker-compose.yml     wordpress, mariadb, phpmyadmin, mailpit, wp-cli
+  seed/                  начальное наполнение
+  abr-pravo/             тема
+    functions.php        только подключает файлы из inc/
+    inc/                 настройки темы, типы записей, форма, <head>, стили и скрипты
+    header.php, footer.php
+    front-page.php       главная
+    page.php             политика и согласие
+    404.php
+    template-parts/      секции главной, окна, форма
+    acf-json/            группы полей ACF
+    assets/scss/         исходники стилей
+    assets/css/main.css  сборка
+    assets/js/main.js
 ```
 
 Коротко о решениях:
@@ -61,6 +86,19 @@ wordpress/abr-pravo/
 - **Политика и согласие.** Обычные страницы WordPress. На сайте они открываются в окне — окно выводит текст страницы, — а по прямой ссылке (`/privacy/`, `/consent/`) работают как отдельные страницы.
 - **Лишнее из WordPress.** Эмодзи, стили блочного редактора и служебные ссылки отключены в `inc/cleanup.php` — блоков на сайте нет.
 
-## Что осталось в шаблонах
+## Где что правится в админке
 
-- подписи кнопок и короткие метки над заголовками секций («Подход», «Как мы работаем»).
+| Что | Где |
+|---|---|
+| Тексты и фото секций главной | «Страницы → Главная», поля по вкладкам |
+| Услуги, прайс, вопросы, письма | одноимённые разделы меню |
+| Телефон, почта, адреса, реквизиты | «Внешний вид → Настроить» |
+| Политика и согласие | «Страницы» |
+| Меню | «Внешний вид → Меню» |
+| Заявки с формы | «Заявки» |
+
+## Что осталось в коде
+
+- подписи кнопок и короткие метки над заголовками секций («Подход», «Как мы работаем»);
+- ролик и его превью — файлы темы в `assets/video`;
+- цены в карточке услуги и в прайсе заводятся отдельно.
