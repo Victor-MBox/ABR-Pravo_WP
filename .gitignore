@@ -1,6 +1,7 @@
 # в репозитории только вёрстка и тема
 /*
 !/.gitignore
+!/README.md
 !/site/
 !/wordpress/
 
