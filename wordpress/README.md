@@ -23,7 +23,13 @@ docker-compose.yml   wordpress + mariadb + phpmyadmin
 abr-pravo/           тема
   style.css          шапка темы
   functions.php      подключает файлы из inc/
-  front-page.php     главная
+  header.php         <head>, шапка сайта
+  footer.php         подвал, модальные окна
+  front-page.php     главная, собирает секции
   inc/               хелперы, подключение стилей и скриптов
+  template-parts/
+    sections/        секции главной
+    modals/          модальные окна
+    form.php         форма заявки (в контактах и в окне)
   assets/            css, js, шрифты, картинки, видео
 ```

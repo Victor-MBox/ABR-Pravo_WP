@@ -1,0 +1,7 @@
+временные фото с unsplash (лицензия: https://unsplash.com/license)
+заменить на снимки заказчика с теми же именами файлов
+
+approach-office.jpg    https://unsplash.com/photos/ornate-wooden-desk-with-lamp-and-antique-chair-7Xb8bmF6RXs
+step-1.jpg             https://unsplash.com/photos/consultant-explains-plans-to-a-couple-during-a-business-meeting-WCiJ4z-iekQ
+cta-consult.jpg        https://unsplash.com/photos/a-man-and-woman-sitting-at-a-table-with-a-laptop-M5k978V3qBc
+contacts-omsk.jpg      https://unsplash.com/photos/trees-near-mosque-mLWpKPW9yjw
