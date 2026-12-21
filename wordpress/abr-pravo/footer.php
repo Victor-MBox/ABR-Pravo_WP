@@ -7,7 +7,7 @@
   <div class="container">
     <div class="footer__top">
       <div class="footer__brand">
-        <a class="logo" href="#top"><span class="logo__mark" aria-hidden="true"></span><span class="logo__text">АБР Право</span></a>
+        <a class="logo" href="<?php echo esc_url( abr_anchor( '#top' ) ); ?>"><span class="logo__mark" aria-hidden="true"></span><span class="logo__text">АБР Право</span></a>
         <p>Юридический центр «АБР-Права». Помогаем частным лицам и&nbsp;компаниям в&nbsp;Омске.</p>
       </div>
       <nav class="footer__nav" aria-label="Меню в подвале">
@@ -47,10 +47,15 @@ get_template_part( 'template-parts/max-button' );
 get_template_part( 'template-parts/cookie' );
 
 // модальные окна
-$abr_modals = array( 'menu', 'video', 'form', 'service', 'letter', 'requisites', 'privacy', 'consent' );
+$abr_modals = array( 'menu', 'video', 'form', 'service', 'letter', 'requisites' );
 
 foreach ( $abr_modals as $abr_modal ) {
 	get_template_part( 'template-parts/modals/' . $abr_modal );
+}
+
+// политика и согласие: текст из страниц
+foreach ( array( 'privacy', 'consent' ) as $abr_doc ) {
+	get_template_part( 'template-parts/modals/doc', null, array( 'name' => $abr_doc ) );
 }
 ?>
 

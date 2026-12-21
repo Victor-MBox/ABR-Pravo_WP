@@ -31,7 +31,7 @@ $prefix = isset( $args['prefix'] ) ? $args['prefix'] : 'f';
   </div>
   <label class="check" for="<?php echo esc_attr( $prefix ); ?>-consent">
     <input type="checkbox" id="<?php echo esc_attr( $prefix ); ?>-consent" name="consent" value="1" required>
-    <span>Даю <a href="#" class="link" data-open="consent" data-stack>согласие на&nbsp;обработку персональных данных</a> и&nbsp;принимаю <a href="#" class="link" data-open="privacy" data-stack>политику конфиденциальности</a></span>
+    <span>Даю <a href="<?php echo esc_url( abr_doc_url( 'consent' ) ); ?>" class="link" data-open="consent" data-stack>согласие на&nbsp;обработку персональных данных</a> и&nbsp;принимаю <a href="<?php echo esc_url( abr_doc_url( 'privacy' ) ); ?>" class="link" data-open="privacy" data-stack>политику конфиденциальности</a></span>
   </label>
   <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <p class="form__error" role="alert" hidden></p>

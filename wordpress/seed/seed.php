@@ -1,6 +1,6 @@
 <?php
 /**
- * начальное наполнение: услуги, вопросы, письма, прайс
+ * начальное наполнение: услуги, вопросы, письма, прайс, страницы документов
  * типы, где записи уже есть, пропускаются
  * запуск: docker compose run --rm cli wp eval-file /seed/seed.php
  */
@@ -117,6 +117,34 @@ foreach ( abr_seed_done( 'price' ) ? array() : $data['prices'] as $i => $item ) 
 			'hero_title' => $item['hero_title'],
 		)
 	);
+}
+
+// страницы документов, текст из files/pages
+$pages = array(
+	'privacy' => 'Политика конфиденциальности',
+	'consent' => 'Согласие на обработку персональных данных',
+);
+
+foreach ( $pages as $slug => $title ) {
+	if ( get_page_by_path( $slug ) ) {
+		continue;
+	}
+
+	$id = wp_insert_post(
+		array(
+			'post_type'    => 'page',
+			'post_status'  => 'publish',
+			'post_name'    => $slug,
+			'post_title'   => $title,
+			'post_content' => file_get_contents( __DIR__ . '/files/pages/' . $slug . '.html' ),
+		)
+	);
+
+	if ( 'privacy' === $slug ) {
+		update_option( 'wp_page_for_privacy_policy', $id );
+	} else {
+		set_theme_mod( 'abr_consent_page', $id );
+	}
 }
 
 WP_CLI::success( 'готово' );

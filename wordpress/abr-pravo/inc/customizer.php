@@ -73,8 +73,52 @@ function abr_customize_register( $wp_customize ) {
 			);
 		}
 	}
+
+	// страница согласия; политика — в «Настройки → Приватность»
+	$wp_customize->add_section(
+		'abr_docs',
+		array(
+			'title'    => 'Документы',
+			'priority' => 30,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'abr_consent_page',
+		array(
+			'default'           => 0,
+			'sanitize_callback' => 'absint',
+		)
+	);
+
+	$wp_customize->add_control(
+		'abr_consent_page',
+		array(
+			'label'   => 'Согласие на обработку данных',
+			'section' => 'abr_docs',
+			'type'    => 'dropdown-pages',
+		)
+	);
 }
 add_action( 'customize_register', 'abr_customize_register' );
+
+// страница документа: privacy или consent
+function abr_doc_page( $name ) {
+	$id = 'privacy' === $name
+		? (int) get_option( 'wp_page_for_privacy_policy' )
+		: (int) get_theme_mod( 'abr_consent_page' );
+
+	$page = $id ? get_post( $id ) : null;
+
+	return $page && 'publish' === $page->post_status ? $page : null;
+}
+
+// ссылка на документ, для открытия без js
+function abr_doc_url( $name ) {
+	$page = abr_doc_page( $name );
+
+	return $page ? get_permalink( $page ) : '#';
+}
 
 // значение настройки по ключу
 function abr_contact( $key ) {

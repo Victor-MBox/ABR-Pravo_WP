@@ -1,0 +1,10 @@
+// текстовая страница
+
+.article {
+  max-width: 820px;
+  padding-top: 32px;
+
+  &__text {
+    margin-top: 24px;
+  }
+}

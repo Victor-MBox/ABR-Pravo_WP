@@ -9,18 +9,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function abr_head_meta() {
 	$title = wp_get_document_title();
+	$url   = is_singular() ? get_permalink() : home_url( '/' );
 	$image = abr_asset( 'img/og.png' );
 	?>
 	<meta name="description" content="<?php echo esc_attr( abr_contact( 'meta_description' ) ); ?>">
 	<meta name="theme-color" content="#EDEFED">
 	<meta name="format-detection" content="telephone=no">
-	<link rel="canonical" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+<?php if ( ! is_singular() ) : // у страниц canonical выводит сам wp ?>
+	<link rel="canonical" href="<?php echo esc_url( $url ); ?>">
+<?php endif; ?>
 
 	<meta property="og:type" content="website">
 	<meta property="og:locale" content="<?php echo esc_attr( get_locale() ); ?>">
 	<meta property="og:title" content="<?php echo esc_attr( $title ); ?>">
 	<meta property="og:description" content="<?php echo esc_attr( abr_contact( 'og_description' ) ); ?>">
-	<meta property="og:url" content="<?php echo esc_url( home_url( '/' ) ); ?>">
+	<meta property="og:url" content="<?php echo esc_url( $url ); ?>">
 	<meta property="og:image" content="<?php echo $image; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>">
 	<?php
 }

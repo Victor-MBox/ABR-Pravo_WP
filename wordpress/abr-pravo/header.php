@@ -23,7 +23,7 @@
 <header class="header" id="header">
   <div class="container">
     <div class="header__bar">
-      <a class="logo" href="#top" aria-label="АБР Право, на главную">
+      <a class="logo" href="<?php echo esc_url( abr_anchor( '#top' ) ); ?>" aria-label="АБР Право, на главную">
         <span class="logo__mark" aria-hidden="true"></span>
         <span class="logo__text">АБР Право</span>
       </a>

@@ -6,7 +6,7 @@
 <dialog class="menu" id="modal-menu" aria-label="Меню">
   <div class="menu__inner">
     <div class="menu__head">
-      <a class="logo" href="#top" data-menu-link><span class="logo__mark" aria-hidden="true"></span><span class="logo__text">АБР Право</span></a>
+      <a class="logo" href="<?php echo esc_url( abr_anchor( '#top' ) ); ?>" data-menu-link><span class="logo__mark" aria-hidden="true"></span><span class="logo__text">АБР Право</span></a>
       <button class="icon-btn" type="button" data-close aria-label="Закрыть меню"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
     <nav class="menu__nav" aria-label="Меню">

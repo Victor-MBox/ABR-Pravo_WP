@@ -37,30 +37,37 @@ function abr_default_menu() {
 	);
 }
 
+// якорь: на главной как есть, с других страниц — ссылка на главную
+function abr_anchor( $url ) {
+	if ( 0 === strpos( $url, '#' ) && ! is_front_page() ) {
+		return home_url( '/' ) . $url;
+	}
+
+	return $url;
+}
+
 /**
  * пункты меню по области
  * разметка своя (без ul/li), поэтому не wp_nav_menu
  */
 function abr_menu_items( $location ) {
 	$locations = get_nav_menu_locations();
-
-	if ( empty( $locations[ $location ] ) ) {
-		return abr_default_menu();
-	}
-
-	$menu = wp_get_nav_menu_items( $locations[ $location ] );
+	$menu      = empty( $locations[ $location ] ) ? array() : wp_get_nav_menu_items( $locations[ $location ] );
+	$items     = array();
 
 	if ( empty( $menu ) ) {
-		return abr_default_menu();
+		$items = abr_default_menu();
 	}
 
-	$items = array();
-
-	foreach ( $menu as $menu_item ) {
+	foreach ( (array) $menu as $menu_item ) {
 		$items[] = array(
 			'title' => $menu_item->title,
 			'url'   => $menu_item->url,
 		);
+	}
+
+	foreach ( $items as $i => $item ) {
+		$items[ $i ]['url'] = abr_anchor( $item['url'] );
 	}
 
 	return $items;
