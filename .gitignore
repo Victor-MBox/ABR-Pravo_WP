@@ -1,0 +1,14 @@
+# в репозитории только вёрстка и тема
+/*
+!/.gitignore
+!/site/
+!/wordpress/
+
+# система
+.DS_Store
+Thumbs.db
+
+# зависимости, локальные настройки
+node_modules/
+.env
+*.log
