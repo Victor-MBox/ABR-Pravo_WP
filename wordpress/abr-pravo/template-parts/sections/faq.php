@@ -7,9 +7,9 @@
   <div class="container faq">
     <div class="faq__side" data-reveal>
       <span class="eyebrow eyebrow_num"><b>07</b>Вопросы</span>
-      <h2 class="h2" id="faq-title">Частые вопросы</h2>
+      <h2 class="h2" id="faq-title"><?php echo abr_home_text( 'faq_title' ); ?></h2>
       <div class="card ask">
-        <p>Не нашли ответ? Позвоните, и&nbsp;мы подскажем, с&nbsp;чего начать.</p>
+        <p><?php echo abr_home_text( 'faq_ask' ); ?></p>
         <a class="ask__phone" href="<?php echo esc_attr( abr_phone_link() ); ?>"><?php echo abr_phone_html(); ?></a>
         <button class="btn btn_primary btn_block" type="button" data-open="form">Записаться на консультацию</button>
       </div>

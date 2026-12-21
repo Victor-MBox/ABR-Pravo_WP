@@ -5,13 +5,17 @@
 ?>
 <section class="hero bleed" id="top">
   <div class="hero__text">
-    <span class="chip" data-hero style="--d:0">Юридический центр в Омске</span>
+    <span class="chip" data-hero style="--d:0"><?php echo abr_home_text( 'hero_chip' ); ?></span>
     <h1 class="hero__title">
-      <span class="line"><span style="--i:0">Вы всегда знаете,</span></span>
-      <span class="line"><span style="--i:1" class="accent">на каком этапе</span></span>
-      <span class="line"><span style="--i:2">ваше дело</span></span>
+      <?php foreach ( abr_lines( abr_home( 'hero_title' ) ) as $abr_i => $abr_line ) : ?>
+        <?php
+        // строка в *звёздочках* — цветная
+        $abr_accent = '*' === substr( $abr_line, 0, 1 );
+        ?>
+        <span class="line"><span style="--i:<?php echo (int) $abr_i; ?>"<?php echo $abr_accent ? ' class="accent"' : ''; ?>><?php echo esc_html( trim( $abr_line, '* ' ) ); ?></span></span>
+      <?php endforeach; ?>
     </h1>
-    <p class="hero__lead" data-hero style="--d:450">Ведём гражданские и арбитражные дела в&nbsp;судах всех инстанций. Фиксируем план действий, регулярно присылаем короткие отчёты и&nbsp;заранее предупреждаем о&nbsp;рисках. Без сложного жаргона.</p>
+    <p class="hero__lead" data-hero style="--d:450"><?php echo abr_home_text( 'hero_lead' ); ?></p>
     <div class="hero__actions" data-hero style="--d:580">
       <button class="btn btn_primary" type="button" data-open="form">
         Записаться на консультацию
@@ -29,9 +33,9 @@
       </button>
     </div>
     <ul class="hero__perks" data-hero style="--d:700">
-      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Фиксируем план и&nbsp;сроки</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Короткие отчёты по&nbsp;делу</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>О&nbsp;рисках говорим заранее</li>
+      <?php foreach ( abr_lines( abr_home( 'hero_perks' ) ) as $abr_perk ) : ?>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><?php echo esc_html( $abr_perk ); ?></li>
+      <?php endforeach; ?>
     </ul>
   </div>
 

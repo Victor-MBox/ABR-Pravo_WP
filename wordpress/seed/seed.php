@@ -1,6 +1,6 @@
 <?php
 /**
- * начальное наполнение: услуги, вопросы, письма, прайс, страницы документов
+ * начальное наполнение: услуги, вопросы, письма, прайс, главная, страницы документов
  * типы, где записи уже есть, пропускаются
  * запуск: docker compose run --rm cli wp eval-file /seed/seed.php
  */
@@ -117,6 +117,25 @@ foreach ( abr_seed_done( 'price' ) ? array() : $data['prices'] as $i => $item ) 
 			'hero_title' => $item['hero_title'],
 		)
 	);
+}
+
+// главная: статическая страница с полями секций
+if ( ! get_option( 'page_on_front' ) ) {
+	$home_id = wp_insert_post(
+		array(
+			'post_type'   => 'page',
+			'post_status' => 'publish',
+			'post_name'   => 'home',
+			'post_title'  => 'Главная',
+		)
+	);
+
+	foreach ( $data['home'] as $name => $value ) {
+		update_field( 'field_abr_home_' . $name, $value, $home_id );
+	}
+
+	update_option( 'show_on_front', 'page' );
+	update_option( 'page_on_front', $home_id );
 }
 
 // страницы документов, текст из files/pages

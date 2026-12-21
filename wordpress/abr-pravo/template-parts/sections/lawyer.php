@@ -28,32 +28,26 @@
         </g>
       </svg>
       <figcaption class="portrait__caption">
-        <b>Яковлева Елена Валерьевна</b>
-        <span>Юрист, руководитель юридического центра «АБР-Права»</span>
+        <b><?php echo abr_home_text( 'lawyer_name' ); ?></b>
+        <span><?php echo abr_home_text( 'lawyer_role' ); ?></span>
       </figcaption>
     </figure>
     <div class="lawyer__text" data-reveal style="--d:100">
       <span class="eyebrow eyebrow_num"><b>05</b>Кто ведёт ваше дело</span>
-      <h2 class="h2" id="lawyer-title">Юрист, которого клиенты благодарят лично</h2>
-      <p class="lead">Елена Валерьевна представляет интересы клиентов в&nbsp;судах различных инстанций, в&nbsp;том числе в&nbsp;Арбитражном суде Омской области. Ведёт гражданские и&nbsp;арбитражные споры, включая сложные дела в&nbsp;строительной сфере.</p>
+      <h2 class="h2" id="lawyer-title"><?php echo abr_home_text( 'lawyer_title' ); ?></h2>
+      <p class="lead"><?php echo abr_home_text( 'lawyer_lead' ); ?></p>
       <ul class="facts">
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Суды различных инстанций</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Гражданские и&nbsp;арбитражные споры</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Частные лица и&nbsp;компании</li>
+        <?php foreach ( abr_lines( abr_home( 'lawyer_facts' ) ) as $abr_fact ) : ?>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><?php echo esc_html( $abr_fact ); ?></li>
+        <?php endforeach; ?>
       </ul>
       <ul class="quotes">
-        <li>
-          <p>«Умение грамотно выстраивать правовую позицию, последовательно отстаивать наши доводы и&nbsp;добиваться справедливых решений даже в&nbsp;сложных и&nbsp;неоднозначных делах».</p>
-          <span>ООО «Региональная экспертиза»</span>
-        </li>
-        <li>
-          <p>«Умение доступно объяснять сложные правовые вопросы, держать нас в&nbsp;курсе всех этапов процесса и&nbsp;оперативно отвечать на&nbsp;возникающие вопросы».</p>
-          <span>ООО «Квантор-Строй»</span>
-        </li>
-        <li>
-          <p>«Её настойчивость и&nbsp;профессиональная выдержка сыграли важную роль в&nbsp;достижении итогового результата».</p>
-          <span>ООО «Агидель»</span>
-        </li>
+        <?php foreach ( abr_home_rows( 'lawyer_quotes' ) as $abr_quote ) : ?>
+          <li>
+            <p><?php echo esc_html( $abr_quote[0] ); ?></p>
+            <span><?php echo esc_html( $abr_quote[1] ); ?></span>
+          </li>
+        <?php endforeach; ?>
       </ul>
     </div>
   </div>

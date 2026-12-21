@@ -8,8 +8,8 @@
   <div class="container cta__inner">
     <div class="cta__text">
       <span class="eyebrow eyebrow_light">Первая консультация</span>
-      <h2 class="h2" id="cta-title">Честно оценим перспективы вашего дела</h2>
-      <p>Разберём документы, объясним варианты и&nbsp;риски простым языком. Приходите в&nbsp;один из&nbsp;двух офисов в&nbsp;центре Омска или позвоните — договоримся о&nbsp;времени.</p>
+      <h2 class="h2" id="cta-title"><?php echo abr_home_text( 'cta_title' ); ?></h2>
+      <p><?php echo abr_home_text( 'cta_text' ); ?></p>
       <div class="cta__actions">
         <button class="btn btn_light" type="button" data-open="form">
           Записаться на консультацию

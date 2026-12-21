@@ -14,9 +14,9 @@ if ( ! $abr_letters ) {
     <div class="section-head" data-reveal>
       <div>
         <span class="eyebrow eyebrow_num"><b>06</b>Отзывы</span>
-        <h2 class="h2" id="reviews-title">Благодарственные письма клиентов</h2>
+        <h2 class="h2" id="reviews-title"><?php echo abr_home_text( 'reviews_title' ); ?></h2>
       </div>
-      <p class="lead">Оригиналы с&nbsp;подписями и&nbsp;печатями. Нажмите на&nbsp;письмо, чтобы прочитать его целиком.</p>
+      <p class="lead"><?php echo abr_home_text( 'reviews_lead' ); ?></p>
     </div>
 
     <div class="reviews">

@@ -2,45 +2,31 @@
 /**
  * цифры и клиенты
  */
+
+$abr_clients = abr_lines( abr_home( 'clients' ) );
 ?>
 <section class="trust" aria-labelledby="results-title">
   <div class="container">
     <h2 class="sr-only" id="results-title">Результаты</h2>
     <div class="stats" data-reveal>
-      <div class="stat">
-        <b><span data-count="5">5</span>&nbsp;лет</b>
-        <p>ведём юридическое сопровождение ООО&nbsp;«Региональная экспертиза»</p>
-      </div>
-      <div class="stat">
-        <b><span data-count="100">100</span>%</b>
-        <p>исковых требований удовлетворено по делу ООО&nbsp;«Агидель»</p>
-      </div>
-      <div class="stat">
-        <b>Отказ</b>
-        <p>в&nbsp;многомиллионном иске к&nbsp;ООО&nbsp;«СибСтройПроект», Арбитражный суд Омской области</p>
-      </div>
-      <div class="stat">
-        <b><span data-count="2">2</span>&nbsp;офиса</b>
-        <p>в&nbsp;Омске: на&nbsp;Ленина,&nbsp;22 и&nbsp;на&nbsp;Тарской,&nbsp;149</p>
-      </div>
+      <?php foreach ( abr_home_rows( 'stats' ) as $abr_stat ) : ?>
+        <div class="stat">
+          <b><?php echo abr_stat_html( $abr_stat[0] ); ?></b>
+          <p><?php echo esc_html( $abr_stat[1] ); ?></p>
+        </div>
+      <?php endforeach; ?>
     </div>
     <div class="clients" data-reveal style="--d:120">
       <span class="clients__label">Нам доверяют</span>
       <div class="marquee">
-        <div class="marquee__track">
-          <span>ООО «Региональная экспертиза»</span>
-          <span>ООО «Агидель»</span>
-          <span>ООО «Квантор-Строй»</span>
-          <span>ООО «СибСтройПроект»</span>
-          <span>Частные клиенты Омска</span>
-        </div>
-        <div class="marquee__track" aria-hidden="true">
-          <span>ООО «Региональная экспертиза»</span>
-          <span>ООО «Агидель»</span>
-          <span>ООО «Квантор-Строй»</span>
-          <span>ООО «СибСтройПроект»</span>
-          <span>Частные клиенты Омска</span>
-        </div>
+        <?php // вторая дорожка — копия для бесшовной прокрутки ?>
+        <?php foreach ( array( false, true ) as $abr_copy ) : ?>
+          <div class="marquee__track"<?php echo $abr_copy ? ' aria-hidden="true"' : ''; ?>>
+            <?php foreach ( $abr_clients as $abr_client ) : ?>
+              <span><?php echo esc_html( $abr_client ); ?></span>
+            <?php endforeach; ?>
+          </div>
+        <?php endforeach; ?>
       </div>
     </div>
   </div>

@@ -1,0 +1,391 @@
+{
+    "key": "group_abr_home",
+    "title": "Главная",
+    "fields": [
+        {
+            "key": "field_abr_home_tab_1",
+            "label": "Первый экран",
+            "name": "",
+            "type": "tab",
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_abr_home_hero_chip",
+            "label": "Плашка над заголовком",
+            "name": "hero_chip",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_abr_home_hero_title",
+            "label": "Заголовок",
+            "name": "hero_title",
+            "type": "textarea",
+            "instructions": "Каждая строка заголовка с новой строки. Строка в *звёздочках* выделяется цветом",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_abr_home_hero_lead",
+            "label": "Текст под заголовком",
+            "name": "hero_lead",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_abr_home_hero_perks",
+            "label": "Преимущества",
+            "name": "hero_perks",
+            "type": "textarea",
+            "instructions": "Каждое с новой строки",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_abr_home_tab_2",
+            "label": "Цифры",
+            "name": "",
+            "type": "tab",
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_abr_home_stats",
+            "label": "Цифры",
+            "name": "stats",
+            "type": "textarea",
+            "instructions": "Каждая с новой строки: значение ; подпись. Например: 5 лет ; ведём сопровождение",
+            "required": 0,
+            "rows": 4,
+            "new_lines": ""
+        },
+        {
+            "key": "field_abr_home_clients",
+            "label": "Клиенты в бегущей строке",
+            "name": "clients",
+            "type": "textarea",
+            "instructions": "Каждый с новой строки",
+            "required": 0,
+            "rows": 5,
+            "new_lines": ""
+        },
+        {
+            "key": "field_abr_home_tab_3",
+            "label": "Подход",
+            "name": "",
+            "type": "tab",
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_abr_home_approach_title",
+            "label": "Заголовок",
+            "name": "approach_title",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_abr_home_approach_lead",
+            "label": "Текст под заголовком",
+            "name": "approach_lead",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_abr_home_approach_chip",
+            "label": "Подпись на фото",
+            "name": "approach_chip",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_abr_home_approach_list",
+            "label": "Принципы",
+            "name": "approach_list",
+            "type": "textarea",
+            "instructions": "Каждый пункт с новой строки: заголовок ; текст",
+            "required": 0,
+            "rows": 6,
+            "new_lines": ""
+        },
+        {
+            "key": "field_abr_home_tab_4",
+            "label": "Услуги",
+            "name": "",
+            "type": "tab",
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_abr_home_services_title",
+            "label": "Заголовок",
+            "name": "services_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_abr_home_services_lead",
+            "label": "Текст рядом с заголовком",
+            "name": "services_lead",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_abr_home_tab_5",
+            "label": "Этапы",
+            "name": "",
+            "type": "tab",
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_abr_home_process_title",
+            "label": "Заголовок",
+            "name": "process_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_abr_home_process_lead",
+            "label": "Текст рядом с заголовком",
+            "name": "process_lead",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_abr_home_process_steps",
+            "label": "Шаги",
+            "name": "process_steps",
+            "type": "textarea",
+            "instructions": "Каждый пункт с новой строки: заголовок ; текст",
+            "required": 0,
+            "rows": 6,
+            "new_lines": ""
+        },
+        {
+            "key": "field_abr_home_tab_6",
+            "label": "Цены",
+            "name": "",
+            "type": "tab",
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_abr_home_prices_title",
+            "label": "Заголовок",
+            "name": "prices_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_abr_home_prices_lead",
+            "label": "Текст под заголовком",
+            "name": "prices_lead",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_abr_home_tab_7",
+            "label": "Юрист",
+            "name": "",
+            "type": "tab",
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_abr_home_lawyer_name",
+            "label": "ФИО",
+            "name": "lawyer_name",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_abr_home_lawyer_role",
+            "label": "Должность",
+            "name": "lawyer_role",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_abr_home_lawyer_title",
+            "label": "Заголовок",
+            "name": "lawyer_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_abr_home_lawyer_lead",
+            "label": "Текст под заголовком",
+            "name": "lawyer_lead",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_abr_home_lawyer_facts",
+            "label": "Факты",
+            "name": "lawyer_facts",
+            "type": "textarea",
+            "instructions": "Каждый с новой строки",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_abr_home_lawyer_quotes",
+            "label": "Цитаты из писем",
+            "name": "lawyer_quotes",
+            "type": "textarea",
+            "instructions": "Каждая с новой строки: цитата ; компания",
+            "required": 0,
+            "rows": 6,
+            "new_lines": ""
+        },
+        {
+            "key": "field_abr_home_tab_8",
+            "label": "Отзывы",
+            "name": "",
+            "type": "tab",
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_abr_home_reviews_title",
+            "label": "Заголовок",
+            "name": "reviews_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_abr_home_reviews_lead",
+            "label": "Текст рядом с заголовком",
+            "name": "reviews_lead",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_abr_home_tab_9",
+            "label": "Вопросы",
+            "name": "",
+            "type": "tab",
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_abr_home_faq_title",
+            "label": "Заголовок",
+            "name": "faq_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_abr_home_faq_ask",
+            "label": "Текст в карточке с телефоном",
+            "name": "faq_ask",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_abr_home_tab_10",
+            "label": "Заявка",
+            "name": "",
+            "type": "tab",
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_abr_home_cta_title",
+            "label": "Заголовок",
+            "name": "cta_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_abr_home_cta_text",
+            "label": "Текст",
+            "name": "cta_text",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_abr_home_tab_11",
+            "label": "Контакты",
+            "name": "",
+            "type": "tab",
+            "placement": "left",
+            "endpoint": 0
+        },
+        {
+            "key": "field_abr_home_contacts_title",
+            "label": "Заголовок",
+            "name": "contacts_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [
+        "the_content"
+    ],
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797858688
+}

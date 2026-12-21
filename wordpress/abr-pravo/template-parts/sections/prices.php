@@ -9,8 +9,8 @@ $abr_prices = abr_prices_by_group();
   <div class="container prices">
     <div class="prices__side" data-reveal>
       <span class="eyebrow eyebrow_num"><b>04</b>Цены</span>
-      <h2 class="h2" id="prices-title">Стоимость услуг</h2>
-      <p class="lead">Цены указаны «от»: итог зависит от&nbsp;сложности дела. Точную стоимость назовём на&nbsp;консультации, до&nbsp;начала работы.</p>
+      <h2 class="h2" id="prices-title"><?php echo abr_home_text( 'prices_title' ); ?></h2>
+      <p class="lead"><?php echo abr_home_text( 'prices_lead' ); ?></p>
       <div class="seg seg_lg" role="group" aria-label="Показать цены">
         <span class="seg__thumb" aria-hidden="true"></span>
         <button type="button" data-aud-btn="fiz" aria-pressed="true">Физическим лицам</button>

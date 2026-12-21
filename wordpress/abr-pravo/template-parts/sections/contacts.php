@@ -8,7 +8,7 @@
     <div class="card contact-card" data-reveal>
       <div>
         <span class="eyebrow eyebrow_num"><b>08</b>Контакты</span>
-        <h2 class="h2" id="contacts-title">Приходите или позвоните</h2>
+        <h2 class="h2" id="contacts-title"><?php echo abr_home_text( 'contacts_title' ); ?></h2>
       </div>
       <a class="big-phone" href="<?php echo esc_attr( abr_phone_link() ); ?>"><?php echo abr_phone_html(); ?></a>
       <div class="offices">

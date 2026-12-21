@@ -46,3 +46,33 @@ function abr_price_html( $price ) {
 
 	return $html;
 }
+
+// поле главной страницы
+function abr_home( $name ) {
+	return abr_field( $name, (int) get_option( 'page_on_front' ) );
+}
+
+// текстовое поле главной, с экранированием
+function abr_home_text( $name ) {
+	return esc_html( abr_home( $name ) );
+}
+
+// строки вида «заголовок ; текст» в массив пар
+function abr_home_rows( $name ) {
+	$rows = array();
+
+	foreach ( abr_lines( abr_home( $name ) ) as $line ) {
+		$rows[] = array_pad( array_map( 'trim', explode( ';', $line, 2 ) ), 2, '' );
+	}
+
+	return $rows;
+}
+
+// цифра: число в начале оборачиваем для счётчика
+function abr_stat_html( $value ) {
+	if ( preg_match( '/^(\d+)(.*)$/u', $value, $m ) ) {
+		return '<span data-count="' . esc_attr( $m[1] ) . '">' . esc_html( $m[1] ) . '</span>' . esc_html( $m[2] );
+	}
+
+	return esc_html( $value );
+}

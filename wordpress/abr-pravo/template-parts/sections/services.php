@@ -15,9 +15,9 @@ if ( ! $abr_services ) {
     <div class="section-head" data-reveal>
       <div>
         <span class="eyebrow eyebrow_num"><b>02</b>Услуги</span>
-        <h2 class="h2" id="services-title">Чем мы помогаем</h2>
+        <h2 class="h2" id="services-title"><?php echo abr_home_text( 'services_title' ); ?></h2>
       </div>
-      <p class="lead">Работаем с&nbsp;частными лицами и&nbsp;компаниями. Нажмите на&nbsp;услугу, чтобы посмотреть, что входит в&nbsp;работу и&nbsp;сколько она стоит.</p>
+      <p class="lead"><?php echo abr_home_text( 'services_lead' ); ?></p>
     </div>
 
     <div class="services">
