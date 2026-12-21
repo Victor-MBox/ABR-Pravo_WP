@@ -1,0 +1,89 @@
+// призыв
+
+.cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(520px, 66vh, 680px);
+  background: var(--deep);
+  color: #fff;
+
+  &__img {
+    position: absolute;
+    left: 0;
+    top: -12%;
+    z-index: -2;
+    width: 100%;
+    height: 124%;
+    object-fit: cover;
+    object-position: 32% 42%;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(270deg, rgba(8, 30, 24, .88) 0%, rgba(8, 30, 24, .62) 42%, rgba(8, 30, 24, .1) 78%), linear-gradient(180deg, rgba(8, 30, 24, 0) 45%, rgba(8, 30, 24, .5) 100%);
+  }
+
+  &__inner {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    align-items: end;
+    padding-block: clamp(48px, 7vw, 96px);
+  }
+
+  &__text {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 600px;
+
+    .eyebrow {
+      margin-bottom: -4px;
+    }
+
+    .h2 {
+      color: #fff;
+    }
+
+    p {
+      font-size: clamp(16px, 1.3vw, 18px);
+      line-height: 1.6;
+      color: rgba(234, 242, 238, .86);
+      max-width: 46ch;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  &__offices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin-top: 6px;
+    font-size: 14px;
+    color: rgba(234, 242, 238, .72);
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon {
+      width: 16px;
+      height: 16px;
+      color: var(--mint-on-deep);
+    }
+  }
+}

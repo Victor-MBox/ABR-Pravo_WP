@@ -10,8 +10,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 function abr_enqueue_assets() {
 	$uri = get_template_directory_uri() . '/assets';
 
-	wp_enqueue_style( 'abr-style', $uri . '/css/style.css', array(), abr_asset_ver( 'css/style.css' ) );
-	wp_enqueue_style( 'abr-home', $uri . '/css/home.css', array( 'abr-style' ), abr_asset_ver( 'css/home.css' ) );
+	// css собирается из assets/scss
+	wp_enqueue_style( 'abr-main', $uri . '/css/main.css', array(), abr_asset_ver( 'css/main.css' ) );
 
 	wp_enqueue_script(
 		'abr-main',

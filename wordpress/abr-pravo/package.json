@@ -1,0 +1,13 @@
+{
+  "name": "abr-pravo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Тема WordPress для лендинга АБР Право",
+  "scripts": {
+    "build": "sass assets/scss/main.scss assets/css/main.css --style=compressed --no-source-map",
+    "watch": "sass assets/scss/main.scss assets/css/main.css --watch"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0"
+  }
+}

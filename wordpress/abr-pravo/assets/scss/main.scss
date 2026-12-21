@@ -1,0 +1,36 @@
+// сборка: npm run build
+
+// база
+@use 'base/fonts';
+@use 'base/vars';
+@use 'base/base';
+
+// блоки
+@use 'blocks/btn';
+@use 'blocks/header';
+@use 'blocks/hero';
+@use 'blocks/trust';
+@use 'blocks/section';
+@use 'blocks/common';
+@use 'blocks/ambient';
+@use 'blocks/approach';
+@use 'blocks/services';
+@use 'blocks/process';
+@use 'blocks/prices';
+@use 'blocks/lawyer';
+@use 'blocks/reviews';
+@use 'blocks/faq';
+@use 'blocks/cta';
+@use 'blocks/contacts';
+@use 'blocks/form';
+@use 'blocks/footer';
+@use 'blocks/mbar';
+@use 'blocks/maxfab';
+@use 'blocks/toast';
+@use 'blocks/modal';
+@use 'blocks/video';
+@use 'blocks/cookie';
+
+// анимации и адаптив — в конце
+@use 'animations';
+@use 'media';

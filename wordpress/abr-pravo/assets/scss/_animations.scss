@@ -1,0 +1,148 @@
+// анимации
+
+.js .hero .line > span {
+  transform: translateY(105%);
+}
+
+.js [data-hero] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.js.is-ready .hero .line > span {
+  transform: none;
+  transition: transform 1.1s var(--ease);
+  transition-delay: calc(var(--i, 0) * 110ms + 120ms);
+}
+
+.js.is-ready [data-hero] {
+  opacity: 1;
+  transform: none;
+  transition: opacity .9s var(--ease), transform .9s var(--ease);
+  transition-delay: calc(var(--d, 0) * 1ms);
+}
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity .9s var(--ease), transform .9s var(--ease);
+  transition-delay: calc(var(--d, 0) * 1ms);
+
+  &.is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// hover важнее reveal
+
+.js .service.is-in:hover,
+.js .review.is-in:hover {
+  transform: translateY(-4px);
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  .js .hero .line > span,
+  .js [data-hero],
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .chip::before {
+    animation: none;
+  }
+}
+
+.js .hero__media img {
+  opacity: 0;
+  transform: scale(1.06);
+}
+
+.js.is-ready .hero__media img {
+  opacity: 1;
+  transform: none;
+  transition: opacity 1.4s ease .15s, transform 2.6s var(--ease) .15s;
+}
+
+.js [data-reveal] .approach__media img,
+.js .approach__media[data-reveal] img,
+.js [data-reveal] .service__photo img,
+.js .cta[data-reveal] .cta__img {
+  transform: scale(1.08);
+  transition: transform 1.8s var(--ease);
+  transition-delay: calc(var(--d, 0) * 1ms);
+}
+
+.js [data-reveal].is-in .approach__media img,
+.js .approach__media[data-reveal].is-in img,
+.js [data-reveal].is-in .service__photo img {
+  transform: none;
+}
+
+.js .cta[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+// двигается только фото
+
+.js .cta[data-reveal].is-in .cta__img {
+  transform: none;
+}
+
+.js [data-reveal] .portrait svg {
+  opacity: 0;
+  transform: scale(.94);
+  transition: opacity 1s var(--ease) .2s, transform 1.4s var(--ease) .2s;
+}
+
+.js [data-reveal].is-in .portrait svg {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient span {
+    animation: none;
+  }
+
+  .marquee {
+    display: block;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+
+    &__track {
+      animation: none;
+      flex-wrap: wrap;
+      min-width: 0;
+      white-space: normal;
+      gap: 10px 32px;
+
+      &[aria-hidden] {
+        display: none;
+      }
+    }
+  }
+
+  .js .hero__media img,
+  .js [data-reveal] .portrait svg {
+    opacity: 1;
+    transform: none;
+  }
+}

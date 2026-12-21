@@ -1,0 +1,114 @@
+// общие элементы
+
+.section_white {
+  background: var(--band);
+}
+
+.section_mint {
+  background: var(--mint-band);
+}
+
+.section_deep {
+  background: var(--deep);
+  color: var(--on-deep);
+
+  .h2 {
+    color: #fff;
+  }
+
+  .lead {
+    color: var(--on-deep-muted);
+  }
+}
+
+// надзаголовок с номером
+
+.eyebrow_num::before {
+  content: none;
+}
+
+.eyebrow_num b {
+  font-weight: 600;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+}
+
+.section_deep .eyebrow_num {
+  color: var(--mint-on-deep);
+
+  b {
+    color: rgba(166, 190, 180, .7);
+  }
+}
+
+.btn_ghost {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line);
+
+  &:hover {
+    background: var(--mint-2);
+    box-shadow: inset 0 0 0 1px transparent;
+    color: var(--accent-700);
+  }
+}
+
+.btn_light {
+  background: #fff;
+  color: var(--deep);
+
+  &:hover {
+    background: var(--mint);
+  }
+}
+
+.btn_glass {
+  background: rgba(255, 255, 255, .1);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .22);
+
+  &:hover {
+    background: rgba(255, 255, 255, .18);
+  }
+}
+
+// подпись на фото
+
+.photo-chip {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .9);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+
+  &::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .price {
+    color: var(--accent);
+  }
+}
+
+// сетка на вылет: по центру контейнер, по краям поля
+
+.bleed {
+  display: grid;
+  grid-template-columns: [full-start] minmax(var(--gutter), 1fr) [text-start] minmax(0, calc(var(--container) * var(--split, .54))) [text-end media-start] minmax(0, calc(var(--container) * (1 - var(--split, .54)))) [content-end] minmax(var(--gutter), 1fr) [full-end];
+}

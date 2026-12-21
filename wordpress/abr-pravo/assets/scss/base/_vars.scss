@@ -1,0 +1,57 @@
+// css-переменные
+
+:root {
+  --bg: #ECEFF1;
+  --bg-2: #E2E6E9;
+  --card: #FFFFFF;
+  --field: #F6F7F8;
+  --ink: #0E1116;
+  --ink-2: #2A2F36;
+  --muted: #5D6470;
+  --muted-2: #8A919B;
+  --line: #DCE0E5;
+  --line-2: #E9ECEF;
+  --accent: #0B6B53;
+  --accent-600: #095C47;
+  --accent-700: #074A3A;
+  --mint: #DCEEE6;
+  --mint-2: #EEF6F2;
+  --deep: #0C2620;
+  --deep-2: #14392F;
+  --deep-line: rgba(234, 242, 238, .12);
+  --on-deep: #EAF2EE;
+  --on-deep-muted: #A6BEB4;
+  --mint-on-deep: #8ED5B7;
+  --danger: #B23A27;
+  --danger-bg: #FBEDEA;
+  --r-xl: 28px;
+  --r-lg: 22px;
+  --r-md: 16px;
+  --r-sm: 12px;
+  --r-xs: 10px;
+  --shadow-sm: 0 1px 2px rgba(14, 17, 22, .06);
+  --shadow-md: 0 14px 36px -16px rgba(14, 17, 22, .22);
+  --shadow-lg: 0 40px 100px -24px rgba(9, 20, 16, .45);
+  --font: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --container: 1240px;
+  --gutter: clamp(16px, 3.2vw, 32px);
+  --gap: clamp(12px, 1.4vw, 18px);
+  --header-h: 76px;
+  --ease: cubic-bezier(.2, .75, .25, 1);
+  --ease-in: cubic-bezier(.5, 0, .75, 0);
+  color-scheme: light;
+}
+
+:root {
+  --bg: #EDEFED;
+  // тёплый серый
+  --bg-2: #E1E5E2;
+  --band: #FFFFFF;
+  --mint-band: #EBF4EF;
+  --hero-photo-pos: 44% 28%;
+  // позиция фото в hero
+}
+
+body {
+  background: var(--bg);
+}

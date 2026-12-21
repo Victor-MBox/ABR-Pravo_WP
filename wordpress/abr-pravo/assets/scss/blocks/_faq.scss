@@ -1,0 +1,167 @@
+// faq
+
+.faq {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+
+  &__side {
+    position: sticky;
+    top: calc(var(--header-h) + 40px);
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+
+    .eyebrow {
+      margin-bottom: -12px;
+    }
+  }
+}
+
+.ask {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+
+  p {
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  &__phone {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+.faq__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qa {
+  background: var(--card);
+  border-radius: var(--r-md);
+  transition: box-shadow .3s;
+
+  &.is-open {
+    box-shadow: var(--shadow-sm);
+  }
+
+  &__q {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 20px 20px 20px 24px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    text-align: left;
+    font-size: 16.5px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    line-height: 1.35;
+    border-radius: var(--r-md);
+  }
+
+  &__icon {
+    width: 34px;
+    height: 34px;
+    flex: none;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--bg);
+    color: var(--ink);
+    transition: transform .45s var(--ease), background-color .3s, color .3s;
+
+    .icon {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  &__q:hover .qa__icon {
+    background: var(--bg-2);
+  }
+
+  &.is-open .qa__icon {
+    transform: rotate(45deg);
+    background: var(--accent);
+    color: #fff;
+  }
+
+  &__a {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+}
+
+.js .qa__a {
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .45s var(--ease);
+}
+
+.js .qa.is-open .qa__a {
+  grid-template-rows: 1fr;
+}
+
+.qa__a > div {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.qa__a p {
+  padding: 0 24px 22px;
+  color: var(--muted);
+  max-width: 66ch;
+  line-height: 1.65;
+}
+
+.section_faq .faq__list {
+  gap: 0;
+}
+
+.section_faq .qa {
+  background: transparent;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+
+  &:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  &.is-open {
+    box-shadow: none;
+  }
+
+  &__q {
+    padding: 22px 0;
+    border-radius: 0;
+    font-size: 17px;
+  }
+
+  &__a p {
+    padding: 0 0 24px;
+  }
+}
+
+.section_faq .ask {
+  background: var(--mint-band);
+}
+
+.section_faq .qa__icon {
+  background: var(--bg);
+}

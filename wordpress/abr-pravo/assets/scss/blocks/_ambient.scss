@@ -1,0 +1,49 @@
+// пятна света на фоне
+
+// под контентом, видны на сером фоне
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+
+  span {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    will-change: transform;
+
+    &:nth-child(1) {
+      width: 58vw;
+      height: 58vw;
+      left: -20vw;
+      top: -24vw;
+      background: radial-gradient(closest-side, rgba(142, 213, 183, .5), rgba(142, 213, 183, 0));
+      animation: drift-a 42s ease-in-out infinite alternate;
+    }
+
+    &:nth-child(2) {
+      width: 50vw;
+      height: 50vw;
+      right: -18vw;
+      top: 34vh;
+      background: radial-gradient(closest-side, rgba(255, 216, 176, .34), rgba(255, 216, 176, 0));
+      animation: drift-b 50s ease-in-out infinite alternate;
+    }
+
+    &:nth-child(3) {
+      width: 44vw;
+      height: 44vw;
+      left: 18vw;
+      bottom: -26vw;
+      background: radial-gradient(closest-side, rgba(142, 213, 183, .32), rgba(142, 213, 183, 0));
+      animation: drift-a 58s ease-in-out infinite alternate-reverse;
+    }
+  }
+}
+
+@keyframes drift-a { to { transform: translate(9vw, 7vh) scale(1.08); } }
+
+@keyframes drift-b { to { transform: translate(-7vw, -9vh) scale(1.1); } }

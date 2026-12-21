@@ -1,0 +1,88 @@
+// prices
+
+.prices {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+
+  &__side {
+    position: sticky;
+    top: calc(var(--header-h) + 40px);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+
+    .eyebrow {
+      margin-bottom: -8px;
+    }
+  }
+
+  &__cta {
+    align-self: flex-start;
+  }
+}
+
+.ptable {
+  padding: 4px clamp(20px, 2.8vw, 40px) clamp(14px, 2vw, 24px);
+}
+
+.pgroup h3 {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  padding: 26px 0 10px;
+}
+
+.pgroup:first-child h3 {
+  padding-top: 22px;
+}
+
+.section_prices .ptable {
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+}
+
+.section_prices .pgroup:first-child h3 {
+  padding-top: 0;
+}
+
+.section_prices .pgroup h3 {
+  padding-top: 30px;
+}
+
+.section_prices .prow {
+  border-top-color: var(--line);
+}
+
+.section_prices .pgroup:last-child .prow:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.prices__note {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px 20px;
+  border-radius: var(--r-md);
+  background: var(--mint-2);
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 440px;
+
+  .icon {
+    width: 20px;
+    height: 20px;
+    color: var(--accent);
+    flex: none;
+    margin-top: 2px;
+  }
+
+  b {
+    color: var(--accent);
+  }
+}

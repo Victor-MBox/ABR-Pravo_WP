@@ -1,0 +1,175 @@
+// lawyer
+
+.quotes {
+  display: flex;
+  flex-direction: column;
+  margin-top: 6px;
+
+  li {
+    padding: 18px 0;
+    border-top: 1px solid var(--deep-line);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  p {
+    font-size: clamp(15.5px, 1.25vw, 17.5px);
+    line-height: 1.55;
+    color: var(--on-deep);
+  }
+
+  span {
+    font-size: 13.5px;
+    color: var(--mint-on-deep);
+    font-weight: 500;
+  }
+}
+
+.lawyer {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+.portrait {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--r-xl);
+  clip-path: inset(0 round var(--r-xl));
+  background: radial-gradient(80% 70% at 30% 20%, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0) 70%), linear-gradient(160deg, #DDEEE6 0%, #C5E0D2 100%);
+
+  > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  svg {
+    position: absolute;
+    inset: 0 0 18% 0;
+    margin: auto;
+    width: 64%;
+    height: 64%;
+    display: block;
+    overflow: visible;
+  }
+
+  .emblem__line {
+    stroke: var(--accent);
+  }
+
+  .emblem__soft {
+    opacity: .4;
+  }
+
+  .emblem__pan {
+    fill: rgba(11, 107, 83, .1);
+  }
+
+  .emblem__dot {
+    fill: var(--accent);
+  }
+
+  .emblem__text {
+    fill: var(--accent-700);
+    font-family: var(--font);
+    font-weight: 600;
+
+    &_soft {
+      fill: var(--accent);
+      font-weight: 500;
+    }
+  }
+
+  &__caption {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 18px;
+    border-radius: var(--r-md);
+    background: rgba(255, 255, 255, .9);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+
+    b {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -.015em;
+      line-height: 1.25;
+    }
+
+    span {
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+  }
+}
+
+.lawyer__text {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+
+  .eyebrow {
+    margin-bottom: -6px;
+  }
+
+  .h2 {
+    font-size: clamp(30px, 3.4vw, 48px);
+    max-width: 16ch;
+  }
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .icon {
+    width: 16px;
+    height: 16px;
+    color: var(--accent);
+    stroke-width: 2.2;
+  }
+}
+
+.lawyer .quotes li {
+  border-top-color: var(--line);
+  padding: 22px 0;
+}
+
+.lawyer .quotes p {
+  color: var(--ink-2);
+}
+
+.lawyer .quotes span {
+  color: var(--accent);
+}

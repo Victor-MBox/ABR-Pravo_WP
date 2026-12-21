@@ -1,0 +1,144 @@
+// contacts
+
+.contacts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--gap);
+  align-items: stretch;
+}
+
+.contact-card,
+.form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding: clamp(24px, 3.4vw, 48px);
+}
+
+.contact-card .eyebrow {
+  margin-bottom: 12px;
+}
+
+.big-phone {
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 600;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: color .2s;
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+.offices {
+  display: flex;
+  flex-direction: column;
+}
+
+.office {
+  display: flex;
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line-2);
+
+  &:last-child {
+    border-bottom: 1px solid var(--line-2);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+
+    b {
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+.pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color .2s, color .2s;
+
+  .icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  &:hover {
+    background: var(--mint);
+    color: var(--accent);
+  }
+}
+
+.contact-note {
+  margin-top: auto;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.req-teaser {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: var(--r-md);
+  background: var(--field);
+
+  b {
+    display: block;
+    font-size: 15.5px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  span {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .btn {
+    flex: none;
+  }
+}
+
+.form-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  h3 {
+    font-size: clamp(22px, 2vw, 28px);
+    letter-spacing: -.025em;
+  }
+
+  p {
+    color: var(--muted);
+  }
+}
+
+.section_contacts .contact-card .eyebrow {
+  margin-bottom: 12px;
+}
