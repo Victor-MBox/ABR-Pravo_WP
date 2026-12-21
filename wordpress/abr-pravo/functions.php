@@ -1,0 +1,11 @@
+<?php
+/**
+ * функции темы
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+require get_template_directory() . '/inc/helpers.php';
+require get_template_directory() . '/inc/enqueue.php';
