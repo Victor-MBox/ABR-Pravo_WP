@@ -6,9 +6,16 @@
             "key": "field_abr_price_group",
             "label": "Группа",
             "name": "group",
+            "aria-label": "",
             "type": "select",
             "instructions": "",
             "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
             "choices": {
                 "consult": "Консультации",
                 "docs": "Документы",
@@ -16,39 +23,94 @@
                 "other": "Другое"
             },
             "default_value": "other",
-            "return_format": "value"
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": "",
+            "create_options": 0,
+            "save_options": 0
         },
         {
             "key": "field_abr_price_note",
             "label": "Примечание",
             "name": "note",
+            "aria-label": "",
             "type": "text",
             "instructions": "Мелким шрифтом после названия",
-            "required": 0
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
         },
         {
             "key": "field_abr_price_price_fiz",
             "label": "Цена для физлиц",
             "name": "price_fiz",
+            "aria-label": "",
             "type": "text",
             "instructions": "Подпись мелким шрифтом — после |, например: от 3 000 ₽|за судодень",
-            "required": 0
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
         },
         {
             "key": "field_abr_price_price_yur",
             "label": "Цена для бизнеса",
             "name": "price_yur",
+            "aria-label": "",
             "type": "text",
             "instructions": "",
-            "required": 0
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
         },
         {
             "key": "field_abr_price_hero_title",
             "label": "Название на первом экране",
             "name": "hero_title",
+            "aria-label": "",
             "type": "text",
             "instructions": "Если заполнено, строка попадает в карточку «Сколько стоит»",
-            "required": 0
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
         }
     ],
     "location": [
@@ -69,5 +131,8 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1797866000
+    "display_title": "",
+    "enable_acf_abilities": true,
+    "ai_description": "",
+    "modified": 1797861333
 }

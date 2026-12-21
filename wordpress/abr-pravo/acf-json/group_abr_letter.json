@@ -6,75 +6,166 @@
             "key": "field_abr_letter_tag",
             "label": "Итог дела",
             "name": "tag",
+            "aria-label": "",
             "type": "text",
             "instructions": "Метка на карточке",
-            "required": 1
+            "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
         },
         {
             "key": "field_abr_letter_place",
             "label": "Город и суть (карточка)",
             "name": "place",
+            "aria-label": "",
             "type": "text",
             "instructions": "",
-            "required": 0
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
         },
         {
             "key": "field_abr_letter_meta",
             "label": "Город и суть (окно)",
             "name": "meta",
+            "aria-label": "",
             "type": "text",
             "instructions": "",
-            "required": 0
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
         },
         {
             "key": "field_abr_letter_quote",
             "label": "Цитата на карточке",
             "name": "quote",
+            "aria-label": "",
             "type": "textarea",
             "instructions": "Без кавычек",
             "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
             "rows": 3,
-            "new_lines": ""
+            "new_lines": "",
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": ""
         },
         {
             "key": "field_abr_letter_quotes",
             "label": "Цитаты в окне",
             "name": "quotes",
+            "aria-label": "",
             "type": "textarea",
             "instructions": "Каждая цитата с новой строки, без кавычек",
             "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
             "rows": 8,
-            "new_lines": ""
+            "new_lines": "",
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": ""
         },
         {
             "key": "field_abr_letter_sign",
             "label": "Подпись",
             "name": "sign",
+            "aria-label": "",
             "type": "text",
             "instructions": "",
-            "required": 0
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
         },
         {
             "key": "field_abr_letter_scan",
             "label": "Скан письма",
             "name": "scan",
+            "aria-label": "",
             "type": "image",
             "instructions": "",
             "required": 1,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
             "return_format": "id",
             "preview_size": "medium",
-            "library": "all"
+            "library": "all",
+            "min_width": 0,
+            "min_height": 0,
+            "min_size": 0,
+            "max_width": 0,
+            "max_height": 0,
+            "max_size": 0,
+            "mime_types": ""
         },
         {
             "key": "field_abr_letter_pdf",
             "label": "Письмо в PDF",
             "name": "pdf",
+            "aria-label": "",
             "type": "file",
             "instructions": "",
             "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
             "return_format": "id",
             "mime_types": "pdf",
-            "library": "all"
+            "library": "all",
+            "min_size": 0,
+            "max_size": 0
         }
     ],
     "location": [
@@ -95,5 +186,8 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1797860000
+    "display_title": "",
+    "enable_acf_abilities": true,
+    "ai_description": "",
+    "modified": 1797861333
 }
