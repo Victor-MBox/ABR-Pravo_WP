@@ -11,16 +11,23 @@
     </div>
     <div class="modal__body">
       <dl class="req" id="req-list">
-        <div><dt>Наименование</dt><dd>Юридический центр «АБР-Права»</dd></div>
-        <div><dt>Индивидуальный предприниматель</dt><dd>Яковлева Елена Валерьевна</dd></div>
-        <div><dt>ИНН</dt><dd>550522106029</dd></div>
-        <div><dt>ОГРНИП</dt><dd>324554300107072</dd></div>
-        <div><dt>Адреса</dt><dd>г. Омск, ул. Ленина, д. 22, офис 207<br>г. Омск, ул. Тарская, д. 149, офис 103</dd></div>
-        <div><dt>Телефон</dt><dd>+7 950 339-43-39</dd></div>
-        <div><dt>Банк</dt><dd>ООО «Банк Точка»</dd></div>
-        <div><dt>Расчётный счёт</dt><dd>40802810220000521213</dd></div>
-        <div><dt>Корреспондентский счёт</dt><dd>30101810745374525104</dd></div>
-        <div><dt>БИК</dt><dd>044525104</dd></div>
+        <div><dt>Наименование</dt><dd><?php echo esc_html( abr_contact( 'org_name' ) ); ?></dd></div>
+        <div><dt>Индивидуальный предприниматель</dt><dd><?php echo esc_html( abr_contact( 'owner' ) ); ?></dd></div>
+        <div><dt>ИНН</dt><dd><?php echo esc_html( abr_contact( 'inn' ) ); ?></dd></div>
+        <div><dt>ОГРНИП</dt><dd><?php echo esc_html( abr_contact( 'ogrnip' ) ); ?></dd></div>
+        <div>
+          <dt>Адреса</dt>
+          <dd>
+            <?php foreach ( abr_addresses() as $abr_address ) : ?>
+              г. <?php echo esc_html( abr_contact( 'city' ) . ', ' . $abr_address ); ?><br>
+            <?php endforeach; ?>
+          </dd>
+        </div>
+        <div><dt>Телефон</dt><dd><?php echo esc_html( abr_contact( 'phone' ) ); ?></dd></div>
+        <div><dt>Банк</dt><dd><?php echo esc_html( abr_contact( 'bank' ) ); ?></dd></div>
+        <div><dt>Расчётный счёт</dt><dd><?php echo esc_html( abr_contact( 'rs' ) ); ?></dd></div>
+        <div><dt>Корреспондентский счёт</dt><dd><?php echo esc_html( abr_contact( 'ks' ) ); ?></dd></div>
+        <div><dt>БИК</dt><dd><?php echo esc_html( abr_contact( 'bik' ) ); ?></dd></div>
       </dl>
     </div>
     <div class="modal__foot">

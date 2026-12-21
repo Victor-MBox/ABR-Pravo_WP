@@ -49,10 +49,17 @@
       </div>
     </div>
     <ul class="prows" data-prices>
-      <li class="prow"><span>Консультация</span><span class="price"><span class="p-fiz">от&nbsp;500&nbsp;₽</span><span class="p-yur">от&nbsp;1&nbsp;000&nbsp;₽</span></span></li>
-      <li class="prow"><span>Анализ договора</span><span class="price"><span class="p-fiz">от&nbsp;3&nbsp;000&nbsp;₽</span><span class="p-yur">от&nbsp;4&nbsp;000&nbsp;₽</span></span></li>
-      <li class="prow"><span>Исковое заявление</span><span class="price"><span class="p-fiz">от&nbsp;3&nbsp;000&nbsp;₽</span><span class="p-yur">от&nbsp;8&nbsp;000&nbsp;₽</span></span></li>
-      <li class="prow"><span>Ведение дела в&nbsp;суде</span><span class="price"><span class="p-fiz">от&nbsp;30&nbsp;000&nbsp;₽</span><span class="p-yur">от&nbsp;30&nbsp;000&nbsp;₽</span></span></li>
+      <?php foreach ( abr_get_posts( 'abr_price' ) as $abr_price ) : ?>
+        <?php
+        // на первом экране только строки с коротким названием
+        $abr_short = abr_field( 'hero_title', $abr_price->ID );
+
+        if ( ! $abr_short ) {
+          continue;
+        }
+        ?>
+        <li class="prow"><span><?php echo esc_html( $abr_short ); ?></span><span class="price"><span class="p-fiz"><?php echo abr_price_html( abr_field( 'price_fiz', $abr_price->ID ) ); ?></span><span class="p-yur"><?php echo abr_price_html( abr_field( 'price_yur', $abr_price->ID ) ); ?></span></span></li>
+      <?php endforeach; ?>
     </ul>
     <a class="more-link" href="#prices">Весь прайс <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </aside>

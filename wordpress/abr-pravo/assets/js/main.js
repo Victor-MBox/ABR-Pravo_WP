@@ -13,8 +13,8 @@
   var FORM_ENDPOINT = WP.ajaxUrl || '';
   // ключ SmartCaptcha (клиент), пусто — капча выкл.
   var CAPTCHA_SITEKEY = WP.captchaKey || '';
-  var PHONE_TEXT = '+7 950 339-43-39';
-  var PHONE_HREF = 'tel:+79503394339';
+  var PHONE_TEXT = WP.phone || '';
+  var PHONE_HREF = WP.phoneLink || '';
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };

@@ -1,6 +1,6 @@
 <?php
 /**
- * типы записей: услуги, вопросы, письма
+ * типы записей: услуги, вопросы, письма, прайс
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -68,6 +68,23 @@ function abr_register_post_types() {
 			)
 		)
 	);
+
+	register_post_type(
+		'abr_price',
+		array_merge(
+			$common,
+			array(
+				'labels'    => array(
+					'name'          => 'Прайс',
+					'singular_name' => 'Строка прайса',
+					'add_new_item'  => 'Добавить строку',
+					'edit_item'     => 'Изменить строку',
+				),
+				'menu_icon' => 'dashicons-money-alt',
+				'supports'  => array( 'title', 'page-attributes' ),
+			)
+		)
+	);
 }
 add_action( 'init', 'abr_register_post_types' );
 
@@ -83,6 +100,27 @@ function abr_get_posts( $post_type ) {
 			),
 		)
 	);
+}
+
+// группы прайса, ключи те же, что в поле acf
+function abr_price_groups() {
+	return array(
+		'consult' => 'Консультации',
+		'docs'    => 'Документы',
+		'court'   => 'Представительство в суде',
+		'other'   => 'Другое',
+	);
+}
+
+// прайс по группам: ключ группы => записи
+function abr_prices_by_group() {
+	$groups = array();
+
+	foreach ( abr_get_posts( 'abr_price' ) as $price ) {
+		$groups[ abr_field( 'group', $price->ID ) ][] = $price;
+	}
+
+	return $groups;
 }
 
 // строка цены: «название ; физлицам ; бизнесу»

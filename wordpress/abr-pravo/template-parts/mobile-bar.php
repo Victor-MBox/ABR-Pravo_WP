@@ -4,7 +4,7 @@
  */
 ?>
 <div class="mbar" id="mbar">
-  <a class="btn btn_soft mbar__call" href="tel:+79503394339" aria-label="Позвонить">
+  <a class="btn btn_soft mbar__call" href="<?php echo esc_attr( abr_phone_link() ); ?>" aria-label="Позвонить">
     <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
     Позвонить
   </a>

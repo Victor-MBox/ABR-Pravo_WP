@@ -79,9 +79,9 @@
         <?php endforeach; ?>
       </nav>
       <div class="header__actions">
-        <a class="header__phone" href="tel:+79503394339">
+        <a class="header__phone" href="<?php echo esc_attr( abr_phone_link() ); ?>">
           <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
-          <span class="header__phone-text">+7&nbsp;950&nbsp;339-43-39</span>
+          <span class="header__phone-text"><?php echo abr_phone_html(); ?></span>
         </a>
         <button class="btn btn_primary btn_sm header__cta" type="button" data-open="form">Записаться</button>
         <button class="burger" type="button" data-open="menu" aria-label="Открыть меню">

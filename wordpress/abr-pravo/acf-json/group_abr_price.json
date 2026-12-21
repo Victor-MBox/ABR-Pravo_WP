@@ -1,0 +1,73 @@
+{
+    "key": "group_abr_price",
+    "title": "Строка прайса",
+    "fields": [
+        {
+            "key": "field_abr_price_group",
+            "label": "Группа",
+            "name": "group",
+            "type": "select",
+            "instructions": "",
+            "required": 1,
+            "choices": {
+                "consult": "Консультации",
+                "docs": "Документы",
+                "court": "Представительство в суде",
+                "other": "Другое"
+            },
+            "default_value": "other",
+            "return_format": "value"
+        },
+        {
+            "key": "field_abr_price_note",
+            "label": "Примечание",
+            "name": "note",
+            "type": "text",
+            "instructions": "Мелким шрифтом после названия",
+            "required": 0
+        },
+        {
+            "key": "field_abr_price_price_fiz",
+            "label": "Цена для физлиц",
+            "name": "price_fiz",
+            "type": "text",
+            "instructions": "Подпись мелким шрифтом — после |, например: от 3 000 ₽|за судодень",
+            "required": 0
+        },
+        {
+            "key": "field_abr_price_price_yur",
+            "label": "Цена для бизнеса",
+            "name": "price_yur",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_abr_price_hero_title",
+            "label": "Название на первом экране",
+            "name": "hero_title",
+            "type": "text",
+            "instructions": "Если заполнено, строка попадает в карточку «Сколько стоит»",
+            "required": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "abr_price"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797866000
+}

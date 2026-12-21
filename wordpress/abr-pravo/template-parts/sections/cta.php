@@ -15,11 +15,11 @@
           Записаться на консультацию
           <svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
         </button>
-        <a class="btn btn_glass nowrap" href="tel:+79503394339">+7&nbsp;950&nbsp;339-43-39</a>
+        <a class="btn btn_glass nowrap" href="<?php echo esc_attr( abr_phone_link() ); ?>"><?php echo abr_phone_html(); ?></a>
       </div>
       <ul class="cta__offices">
-        <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>ул.&nbsp;Ленина, 22, офис&nbsp;207</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>ул.&nbsp;Тарская, 149, офис&nbsp;103</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><?php echo esc_html( abr_contact( 'address_1' ) ); ?></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><?php echo esc_html( abr_contact( 'address_2' ) ); ?></li>
       </ul>
     </div>
   </div>

@@ -16,8 +16,8 @@
       <?php endforeach; ?>
     </nav>
     <div class="menu__foot">
-      <a class="big-phone" href="tel:+79503394339">+7&nbsp;950&nbsp;339-43-39</a>
-      <p>ул.&nbsp;Ленина, 22, офис&nbsp;207 · ул.&nbsp;Тарская, 149, офис&nbsp;103</p>
+      <a class="big-phone" href="<?php echo esc_attr( abr_phone_link() ); ?>"><?php echo abr_phone_html(); ?></a>
+      <p><?php echo esc_html( abr_contact( 'address_1' ) ); ?> · <?php echo esc_html( abr_contact( 'address_2' ) ); ?></p>
       <button class="btn btn_primary btn_block" type="button" data-open="form">Записаться на консультацию</button>
     </div>
   </div>

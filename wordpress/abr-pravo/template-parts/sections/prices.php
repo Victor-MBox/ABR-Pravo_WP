@@ -2,6 +2,8 @@
 /**
  * цены
  */
+
+$abr_prices = abr_prices_by_group();
 ?>
 <section class="section section_white section_prices" id="prices" aria-labelledby="prices-title">
   <div class="container prices">
@@ -25,40 +27,33 @@
     </div>
 
     <div class="ptable" data-prices data-reveal style="--d:120">
-      <div class="pgroup">
-        <h3>Консультации</h3>
-        <ul>
-          <li class="prow"><span>Консультация</span><span class="price"><span class="p-fiz">от&nbsp;500&nbsp;₽</span><span class="p-yur">от&nbsp;1&nbsp;000&nbsp;₽</span></span></li>
-          <li class="prow"><span>Письменная консультация</span><span class="price"><span class="p-fiz">от&nbsp;1&nbsp;500&nbsp;₽</span><span class="p-yur">от&nbsp;2&nbsp;000&nbsp;₽</span></span></li>
-        </ul>
-      </div>
-      <div class="pgroup">
-        <h3>Документы</h3>
-        <ul>
-          <li class="prow"><span>Составление, анализ договоров</span><span class="price"><span class="p-fiz">от&nbsp;3&nbsp;000&nbsp;₽</span><span class="p-yur">от&nbsp;4&nbsp;000&nbsp;₽</span></span></li>
-          <li class="prow"><span>Документы на&nbsp;стадии досудебного урегулирования спора <small>претензии, жалобы и&nbsp;т.&nbsp;д.</small></span><span class="price"><span class="p-fiz">от&nbsp;3&nbsp;000&nbsp;₽</span><span class="p-yur">от&nbsp;5&nbsp;000&nbsp;₽</span></span></li>
-          <li class="prow"><span>Исковое заявление, мировое соглашение</span><span class="price"><span class="p-fiz">от&nbsp;3&nbsp;000&nbsp;₽</span><span class="p-yur">от&nbsp;8&nbsp;000&nbsp;₽</span></span></li>
-          <li class="prow"><span>Исковое заявление по&nbsp;сложным вопросам</span><span class="price"><span class="p-fiz">от&nbsp;5&nbsp;000&nbsp;₽</span><span class="p-yur">от&nbsp;10&nbsp;000&nbsp;₽</span></span></li>
-          <li class="prow"><span>Возражение на&nbsp;исковое заявление <small>без изучения материалов дела</small></span><span class="price"><span class="p-fiz">от&nbsp;3&nbsp;000&nbsp;₽</span><span class="p-yur">от&nbsp;8&nbsp;000&nbsp;₽</span></span></li>
-        </ul>
-      </div>
-      <div class="pgroup">
-        <h3>Представительство в&nbsp;суде</h3>
-        <ul>
-          <li class="prow"><span>Гражданское дело в&nbsp;суде первой инстанции <small>полное сопровождение дела</small></span><span class="price"><span class="p-fiz">от&nbsp;30&nbsp;000&nbsp;₽</span><span class="p-yur">от&nbsp;30&nbsp;000&nbsp;₽</span></span></li>
-          <li class="prow"><span>Апелляционные, кассационные, надзорные жалобы <small>без представительства в&nbsp;суде</small></span><span class="price"><span class="p-fiz">от&nbsp;5&nbsp;000&nbsp;₽</span><span class="p-yur">от&nbsp;15&nbsp;000&nbsp;₽</span></span></li>
-          <li class="prow"><span>Гражданское дело в&nbsp;апелляционной, кассационной, надзорной инстанции</span><span class="price"><span class="p-fiz">от&nbsp;5&nbsp;000&nbsp;₽</span><span class="p-yur">от&nbsp;30&nbsp;000&nbsp;₽</span></span></li>
-          <li class="prow"><span>Дело об&nbsp;административном правонарушении</span><span class="price"><span class="p-fiz">от&nbsp;5&nbsp;000&nbsp;₽</span><span class="p-yur">от&nbsp;15&nbsp;000&nbsp;₽</span></span></li>
-          <li class="prow"><span>Оплата по&nbsp;судодням</span><span class="price"><span class="p-fiz">от&nbsp;3&nbsp;000&nbsp;₽ <small>за&nbsp;судодень</small></span><span class="p-yur">от&nbsp;5&nbsp;000&nbsp;₽ <small>за&nbsp;судодень</small></span></span></li>
-        </ul>
-      </div>
-      <div class="pgroup">
-        <h3>Другое</h3>
-        <ul>
-          <li class="prow"><span>Исполнительное производство</span><span class="price"><span class="p-fiz">от&nbsp;5%</span><span class="p-yur">5%</span></span></li>
-          <li class="prow"><span>Иные виды юридических услуг</span><span class="price"><span class="p-fiz">договорная</span><span class="p-yur">договорная</span></span></li>
-        </ul>
-      </div>
+      <?php foreach ( abr_price_groups() as $abr_key => $abr_title ) : ?>
+        <?php
+        if ( empty( $abr_prices[ $abr_key ] ) ) {
+          continue;
+        }
+        ?>
+        <div class="pgroup">
+          <h3><?php echo esc_html( $abr_title ); ?></h3>
+          <ul>
+            <?php foreach ( $abr_prices[ $abr_key ] as $abr_price ) : ?>
+              <?php
+              $abr_id   = $abr_price->ID;
+              $abr_note = abr_field( 'note', $abr_id );
+              ?>
+              <li class="prow">
+                <span>
+                  <?php echo esc_html( get_the_title( $abr_price ) ); ?>
+                  <?php if ( $abr_note ) : ?>
+                    <small><?php echo esc_html( $abr_note ); ?></small>
+                  <?php endif; ?>
+                </span>
+                <span class="price"><span class="p-fiz"><?php echo abr_price_html( abr_field( 'price_fiz', $abr_id ) ); ?></span><span class="p-yur"><?php echo abr_price_html( abr_field( 'price_yur', $abr_id ) ); ?></span></span>
+              </li>
+            <?php endforeach; ?>
+          </ul>
+        </div>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>

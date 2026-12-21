@@ -33,6 +33,8 @@ function abr_enqueue_assets() {
 			'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
 			'nonce'      => wp_create_nonce( 'abr_lead' ),
 			'captchaKey' => abr_config( 'ABR_CAPTCHA_SITEKEY' ),
+			'phone'      => abr_contact( 'phone' ),
+			'phoneLink'  => abr_phone_link(),
 			'services'   => abr_services_data(),
 			'letters'    => abr_letters_data(),
 		)

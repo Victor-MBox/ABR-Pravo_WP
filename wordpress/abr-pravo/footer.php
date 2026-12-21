@@ -16,14 +16,14 @@
         <?php endforeach; ?>
       </nav>
       <div class="footer__contacts">
-        <a href="tel:+79503394339" class="footer__phone">+7&nbsp;950&nbsp;339-43-39</a>
-        <span>ул.&nbsp;Ленина, 22, офис&nbsp;207</span>
-        <span>ул.&nbsp;Тарская, 149, офис&nbsp;103</span>
+        <a href="<?php echo esc_attr( abr_phone_link() ); ?>" class="footer__phone"><?php echo abr_phone_html(); ?></a>
+        <span><?php echo esc_html( abr_contact( 'address_1' ) ); ?></span>
+        <span><?php echo esc_html( abr_contact( 'address_2' ) ); ?></span>
       </div>
     </div>
     <div class="footer__bottom">
       <div class="footer__legal">
-        <p>© 2026 АБР Право · ИП Яковлева Елена Валерьевна · ИНН&nbsp;550522106029 · ОГРНИП&nbsp;324554300107072</p>
+        <p>© <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?> · ИП <?php echo esc_html( abr_contact( 'owner' ) ); ?> · ИНН&nbsp;<?php echo esc_html( abr_contact( 'inn' ) ); ?> · ОГРНИП&nbsp;<?php echo esc_html( abr_contact( 'ogrnip' ) ); ?></p>
         <div class="footer__links">
           <button type="button" class="link link_muted" data-open="privacy">Политика конфиденциальности</button>
           <button type="button" class="link link_muted" data-open="consent">Согласие на&nbsp;обработку данных</button>

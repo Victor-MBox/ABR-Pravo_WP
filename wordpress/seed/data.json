@@ -233,5 +233,119 @@
       "scan": "regionalnaya-ekspertiza.jpg",
       "pdf": "letter-regionalnaya-ekspertiza.pdf"
     }
+  ],
+  "prices": [
+    {
+      "title": "Консультация",
+      "note": "",
+      "group": "consult",
+      "price_fiz": "от 500 ₽",
+      "price_yur": "от 1 000 ₽",
+      "hero_title": "Консультация"
+    },
+    {
+      "title": "Письменная консультация",
+      "note": "",
+      "group": "consult",
+      "price_fiz": "от 1 500 ₽",
+      "price_yur": "от 2 000 ₽",
+      "hero_title": ""
+    },
+    {
+      "title": "Составление, анализ договоров",
+      "note": "",
+      "group": "docs",
+      "price_fiz": "от 3 000 ₽",
+      "price_yur": "от 4 000 ₽",
+      "hero_title": "Анализ договора"
+    },
+    {
+      "title": "Документы на стадии досудебного урегулирования спора",
+      "note": "претензии, жалобы и т. д.",
+      "group": "docs",
+      "price_fiz": "от 3 000 ₽",
+      "price_yur": "от 5 000 ₽",
+      "hero_title": ""
+    },
+    {
+      "title": "Исковое заявление, мировое соглашение",
+      "note": "",
+      "group": "docs",
+      "price_fiz": "от 3 000 ₽",
+      "price_yur": "от 8 000 ₽",
+      "hero_title": "Исковое заявление"
+    },
+    {
+      "title": "Исковое заявление по сложным вопросам",
+      "note": "",
+      "group": "docs",
+      "price_fiz": "от 5 000 ₽",
+      "price_yur": "от 10 000 ₽",
+      "hero_title": ""
+    },
+    {
+      "title": "Возражение на исковое заявление",
+      "note": "без изучения материалов дела",
+      "group": "docs",
+      "price_fiz": "от 3 000 ₽",
+      "price_yur": "от 8 000 ₽",
+      "hero_title": ""
+    },
+    {
+      "title": "Гражданское дело в суде первой инстанции",
+      "note": "полное сопровождение дела",
+      "group": "court",
+      "price_fiz": "от 30 000 ₽",
+      "price_yur": "от 30 000 ₽",
+      "hero_title": "Ведение дела в суде"
+    },
+    {
+      "title": "Апелляционные, кассационные, надзорные жалобы",
+      "note": "без представительства в суде",
+      "group": "court",
+      "price_fiz": "от 5 000 ₽",
+      "price_yur": "от 15 000 ₽",
+      "hero_title": ""
+    },
+    {
+      "title": "Гражданское дело в апелляционной, кассационной, надзорной инстанции",
+      "note": "",
+      "group": "court",
+      "price_fiz": "от 5 000 ₽",
+      "price_yur": "от 30 000 ₽",
+      "hero_title": ""
+    },
+    {
+      "title": "Дело об административном правонарушении",
+      "note": "",
+      "group": "court",
+      "price_fiz": "от 5 000 ₽",
+      "price_yur": "от 15 000 ₽",
+      "hero_title": ""
+    },
+    {
+      "title": "Оплата по судодням",
+      "note": "",
+      "group": "court",
+      "price_fiz": "от 3 000 ₽|за судодень",
+      "price_yur": "от 5 000 ₽|за судодень",
+      "hero_title": ""
+    },
+    {
+      "title": "Исполнительное производство",
+      "note": "",
+      "group": "other",
+      "price_fiz": "от 5%",
+      "price_yur": "5%",
+      "hero_title": ""
+    },
+    {
+      "title": "Иные виды юридических услуг",
+      "note": "",
+      "group": "other",
+      "price_fiz": "договорная",
+      "price_yur": "договорная",
+      "hero_title": ""
+    }
   ]
 }

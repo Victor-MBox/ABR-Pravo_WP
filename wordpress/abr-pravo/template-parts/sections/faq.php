@@ -10,7 +10,7 @@
       <h2 class="h2" id="faq-title">Частые вопросы</h2>
       <div class="card ask">
         <p>Не нашли ответ? Позвоните, и&nbsp;мы подскажем, с&nbsp;чего начать.</p>
-        <a class="ask__phone" href="tel:+79503394339">+7&nbsp;950&nbsp;339-43-39</a>
+        <a class="ask__phone" href="<?php echo esc_attr( abr_phone_link() ); ?>"><?php echo abr_phone_html(); ?></a>
         <button class="btn btn_primary btn_block" type="button" data-open="form">Записаться на консультацию</button>
       </div>
     </div>

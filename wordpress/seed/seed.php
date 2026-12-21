@@ -1,6 +1,7 @@
 <?php
 /**
- * начальное наполнение: услуги, вопросы, письма
+ * начальное наполнение: услуги, вопросы, письма, прайс
+ * типы, где записи уже есть, пропускаются
  * запуск: docker compose run --rm cli wp eval-file /seed/seed.php
  */
 
@@ -10,11 +11,6 @@ require_once ABSPATH . 'wp-admin/includes/image.php';
 
 if ( ! function_exists( 'update_field' ) ) {
 	WP_CLI::error( 'нужен плагин ACF' );
-}
-
-// повторный запуск не плодит дубли
-if ( get_posts( array( 'post_type' => array( 'abr_service', 'abr_faq', 'abr_letter' ), 'numberposts' => 1 ) ) ) {
-	WP_CLI::error( 'контент уже есть' );
 }
 
 $data = json_decode( file_get_contents( __DIR__ . '/data.json' ), true );
@@ -33,6 +29,16 @@ function abr_seed_file( $file, $post_id ) {
 	);
 
 	return is_wp_error( $id ) ? 0 : $id;
+}
+
+// в типе уже есть записи
+function abr_seed_done( $type ) {
+	return (bool) get_posts(
+		array(
+			'post_type'   => 'abr_' . $type,
+			'numberposts' => 1,
+		)
+	);
 }
 
 // запись + поля acf, ключи вида field_abr_{группа}_{поле}
@@ -54,7 +60,7 @@ function abr_seed_post( $type, $title, $order, $fields = array(), $content = '' 
 	return $id;
 }
 
-foreach ( $data['services'] as $i => $item ) {
+foreach ( abr_seed_done( 'service' ) ? array() : $data['services'] as $i => $item ) {
 	$id = abr_seed_post(
 		'service',
 		$item['title'],
@@ -75,11 +81,11 @@ foreach ( $data['services'] as $i => $item ) {
 	}
 }
 
-foreach ( $data['faq'] as $i => $item ) {
+foreach ( abr_seed_done( 'faq' ) ? array() : $data['faq'] as $i => $item ) {
 	abr_seed_post( 'faq', $item['question'], $i, array(), $item['answer'] );
 }
 
-foreach ( $data['letters'] as $i => $item ) {
+foreach ( abr_seed_done( 'letter' ) ? array() : $data['letters'] as $i => $item ) {
 	$id = abr_seed_post(
 		'letter',
 		$item['company'],
@@ -96,6 +102,21 @@ foreach ( $data['letters'] as $i => $item ) {
 
 	update_field( 'field_abr_letter_scan', abr_seed_file( 'letters/' . $item['scan'], $id ), $id );
 	update_field( 'field_abr_letter_pdf', abr_seed_file( 'docs/' . $item['pdf'], $id ), $id );
+}
+
+foreach ( abr_seed_done( 'price' ) ? array() : $data['prices'] as $i => $item ) {
+	abr_seed_post(
+		'price',
+		$item['title'],
+		$i,
+		array(
+			'group'      => $item['group'],
+			'note'       => $item['note'],
+			'price_fiz'  => $item['price_fiz'],
+			'price_yur'  => $item['price_yur'],
+			'hero_title' => $item['hero_title'],
+		)
+	);
 }
 
 WP_CLI::success( 'готово' );
