@@ -10,12 +10,10 @@
       <button class="icon-btn" type="button" data-close aria-label="Закрыть меню"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
     <nav class="menu__nav" aria-label="Меню">
-      <a href="#approach" data-menu-link style="--i:0">Подход</a>
-      <a href="#services" data-menu-link style="--i:1">Услуги</a>
-      <a href="#prices" data-menu-link style="--i:2">Цены</a>
-      <a href="#reviews" data-menu-link style="--i:3">Отзывы</a>
-      <a href="#faq" data-menu-link style="--i:4">Вопросы</a>
-      <a href="#contacts" data-menu-link style="--i:5">Контакты</a>
+      <?php // --i — задержка анимации пункта ?>
+      <?php foreach ( abr_menu_items( 'header' ) as $i => $item ) : ?>
+        <a href="<?php echo esc_url( $item['url'] ); ?>" data-menu-link style="--i:<?php echo (int) $i; ?>"><?php echo esc_html( $item['title'] ); ?></a>
+      <?php endforeach; ?>
     </nav>
     <div class="menu__foot">
       <a class="big-phone" href="tel:+79503394339">+7&nbsp;950&nbsp;339-43-39</a>

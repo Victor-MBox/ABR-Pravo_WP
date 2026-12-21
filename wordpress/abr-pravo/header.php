@@ -8,7 +8,6 @@
 <head>
   <meta charset="<?php bloginfo( 'charset' ); ?>">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>АБР Право — юридический центр в Омске</title>
   <meta name="description" content="Юридическая помощь частным лицам и компаниям в Омске: консультации от 500 ₽, договоры, иски, ведение дел в судах всех инстанций. Два офиса: ул. Ленина, 22 и ул. Тарская, 149.">
   <meta name="theme-color" content="#EDEFED">
   <meta name="format-detection" content="telephone=no">
@@ -75,12 +74,9 @@
         <span class="logo__text">АБР Право</span>
       </a>
       <nav class="nav" aria-label="Основное меню">
-        <a href="#approach">Подход</a>
-        <a href="#services">Услуги</a>
-        <a href="#prices">Цены</a>
-        <a href="#reviews">Отзывы</a>
-        <a href="#faq">Вопросы</a>
-        <a href="#contacts">Контакты</a>
+        <?php foreach ( abr_menu_items( 'header' ) as $item ) : ?>
+          <a href="<?php echo esc_url( $item['url'] ); ?>"><?php echo esc_html( $item['title'] ); ?></a>
+        <?php endforeach; ?>
       </nav>
       <div class="header__actions">
         <a class="header__phone" href="tel:+79503394339">

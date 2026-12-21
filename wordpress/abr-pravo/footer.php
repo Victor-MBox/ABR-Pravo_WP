@@ -11,12 +11,9 @@
         <p>Юридический центр «АБР-Права». Помогаем частным лицам и&nbsp;компаниям в&nbsp;Омске.</p>
       </div>
       <nav class="footer__nav" aria-label="Меню в подвале">
-        <a href="#approach">Подход</a>
-        <a href="#services">Услуги</a>
-        <a href="#prices">Цены</a>
-        <a href="#reviews">Отзывы</a>
-        <a href="#faq">Вопросы</a>
-        <a href="#contacts">Контакты</a>
+        <?php foreach ( abr_menu_items( 'footer' ) as $item ) : ?>
+          <a href="<?php echo esc_url( $item['url'] ); ?>"><?php echo esc_html( $item['title'] ); ?></a>
+        <?php endforeach; ?>
       </nav>
       <div class="footer__contacts">
         <a href="tel:+79503394339" class="footer__phone">+7&nbsp;950&nbsp;339-43-39</a>
