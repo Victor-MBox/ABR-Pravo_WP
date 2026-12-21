@@ -135,3 +135,17 @@
     height: 22px;
   }
 }
+
+// под админ-панелью wp
+.admin-bar .header {
+  top: 32px;
+
+  @media (max-width: 782px) {
+    top: 46px;
+  }
+
+  // панель уезжает вместе со страницей
+  @media (max-width: 600px) {
+    top: 0;
+  }
+}

@@ -1,6 +1,6 @@
 <?php
 /**
- * контакты и реквизиты в настройщике
+ * контакты, реквизиты и описания в настройщике
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -19,6 +19,13 @@ function abr_contact_fields() {
 				'address_1' => array( 'Адрес, офис 1', 'ул. Ленина, 22, офис 207' ),
 				'address_2' => array( 'Адрес, офис 2', 'ул. Тарская, 149, офис 103' ),
 				'max_url'   => array( 'Ссылка на чат в MAX', 'https://max.ru/u/f9LHodD0cOIgAVQZHSA53cZ9kp2OtnRfDQL-Y5lqoQ6ET_51ZX9UUg5AYEI' ),
+			),
+		),
+		'seo'        => array(
+			'title'  => 'Описание для поиска',
+			'fields' => array(
+				'meta_description' => array( 'Описание (description)', 'Юридическая помощь частным лицам и компаниям в Омске: консультации от 500 ₽, договоры, иски, ведение дел в судах всех инстанций. Два офиса: ул. Ленина, 22 и ул. Тарская, 149.' ),
+				'og_description'   => array( 'Описание для превью ссылки', 'Вы всегда знаете, на каком этапе ваше дело. Консультации от 500 ₽, суды всех инстанций, два офиса в Омске.' ),
 			),
 		),
 		'requisites' => array(
@@ -69,7 +76,7 @@ function abr_customize_register( $wp_customize ) {
 }
 add_action( 'customize_register', 'abr_customize_register' );
 
-// значение контакта или реквизита
+// значение настройки по ключу
 function abr_contact( $key ) {
 	foreach ( abr_contact_fields() as $data ) {
 		if ( isset( $data['fields'][ $key ] ) ) {

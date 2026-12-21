@@ -6,7 +6,7 @@ x-wp-env: &wp-env
   WORDPRESS_DB_USER: ${DB_USER}
   WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
   WORDPRESS_DEBUG: 1
-  # почта и капча
+  # почта, капча, метрика
   ABR_SMTP_HOST: ${SMTP_HOST}
   ABR_SMTP_PORT: ${SMTP_PORT}
   ABR_SMTP_USER: ${SMTP_USER}
@@ -16,9 +16,10 @@ x-wp-env: &wp-env
   ABR_LEAD_TO: ${LEAD_TO}
   ABR_CAPTCHA_SITEKEY: ${CAPTCHA_SITEKEY}
   ABR_CAPTCHA_SECRET: ${CAPTCHA_SECRET}
+  ABR_METRIKA_ID: ${METRIKA_ID}
   # попадает в wp-config.php: константы из переменных выше
   WORDPRESS_CONFIG_EXTRA: |
-    foreach ( array( 'SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASS', 'SMTP_SECURE', 'MAIL_FROM', 'LEAD_TO', 'CAPTCHA_SITEKEY', 'CAPTCHA_SECRET' ) as $$abr_key ) {
+    foreach ( array( 'SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASS', 'SMTP_SECURE', 'MAIL_FROM', 'LEAD_TO', 'CAPTCHA_SITEKEY', 'CAPTCHA_SECRET', 'METRIKA_ID' ) as $$abr_key ) {
       define( 'ABR_' . $$abr_key, (string) getenv( 'ABR_' . $$abr_key ) );
     }
 

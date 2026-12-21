@@ -35,6 +35,7 @@ function abr_enqueue_assets() {
 			'captchaKey' => abr_config( 'ABR_CAPTCHA_SITEKEY' ),
 			'phone'      => abr_contact( 'phone' ),
 			'phoneLink'  => abr_phone_link(),
+			'metrikaId'  => abr_metrika_id(),
 			'services'   => abr_services_data(),
 			'letters'    => abr_letters_data(),
 		)

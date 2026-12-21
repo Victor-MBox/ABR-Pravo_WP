@@ -253,9 +253,9 @@
   });
 
   // цели метрики: form_sent, form_open, phone_click, video_open, max_click
-  var METRIKA_ID = 114339595;
+  var METRIKA_ID = parseInt(WP.metrikaId, 10) || 0;
   function goal(name) {
-    try { if (typeof window.ym === 'function') window.ym(METRIKA_ID, 'reachGoal', name); } catch (err) {}
+    try { if (METRIKA_ID && typeof window.ym === 'function') window.ym(METRIKA_ID, 'reachGoal', name); } catch (err) {}
   }
   document.addEventListener('click', function (e) {
     if (e.target.closest('a[href^="tel:"]')) goal('phone_click');
