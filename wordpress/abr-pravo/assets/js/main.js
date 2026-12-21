@@ -7,11 +7,12 @@
 
   /* --- настройки --- */
   // данные из php (wp_localize_script)
-  var ASSETS = (window.abrData && window.abrData.assetsUrl) || 'assets/';
-  // todo: отправка через ajax
-  var FORM_ENDPOINT = '';
+  var WP = window.abrData || {};
+  var ASSETS = WP.assetsUrl || 'assets/';
+  // admin-ajax.php
+  var FORM_ENDPOINT = WP.ajaxUrl || '';
   // ключ SmartCaptcha (клиент), пусто — капча выкл.
-  var CAPTCHA_SITEKEY = 'ysc1_jbThcGzGaxXmqM0parwmofAhVMeJXbqza54qgxLd0fb73df0';
+  var CAPTCHA_SITEKEY = WP.captchaKey || '';
   var PHONE_TEXT = '+7 950 339-43-39';
   var PHONE_HREF = 'tel:+79503394339';
 
@@ -28,8 +29,8 @@
   }
 
   /* --- данные из админки --- */
-  var SERVICES = (window.abrData && window.abrData.services) || {};
-  var LETTERS = (window.abrData && window.abrData.letters) || {};
+  var SERVICES = WP.services || {};
+  var LETTERS = WP.letters || {};
 
   /* --- helpers --- */
   function esc(s) {
@@ -695,6 +696,8 @@
       if (!validate(form)) return;
 
       var data = new FormData(form);
+      data.append('action', 'abr_lead');
+      data.append('nonce', WP.nonce || '');
       submit.classList.add('is-loading');
       submit.disabled = true;
 
@@ -725,7 +728,7 @@
       var send = function () {
         fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
           .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
-          .then(function (res) { if (res && res.ok) done(); else fail(); })
+          .then(function (res) { if (res && res.success) done(); else fail(); })
           .catch(fail);
       };
       if (!captcha.enabled) { send(); return; }

@@ -1,4 +1,27 @@
-# локальный wp: сайт :8080, phpmyadmin :8081
+# локальный wp: сайт :8080, phpmyadmin :8081, почта :8025
+# переменные wp, общие для сайта и wp-cli
+x-wp-env: &wp-env
+  WORDPRESS_DB_HOST: db
+  WORDPRESS_DB_NAME: ${DB_NAME}
+  WORDPRESS_DB_USER: ${DB_USER}
+  WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+  WORDPRESS_DEBUG: 1
+  # почта и капча
+  ABR_SMTP_HOST: ${SMTP_HOST}
+  ABR_SMTP_PORT: ${SMTP_PORT}
+  ABR_SMTP_USER: ${SMTP_USER}
+  ABR_SMTP_PASS: ${SMTP_PASS}
+  ABR_SMTP_SECURE: ${SMTP_SECURE}
+  ABR_MAIL_FROM: ${MAIL_FROM}
+  ABR_LEAD_TO: ${LEAD_TO}
+  ABR_CAPTCHA_SITEKEY: ${CAPTCHA_SITEKEY}
+  ABR_CAPTCHA_SECRET: ${CAPTCHA_SECRET}
+  # попадает в wp-config.php: константы из переменных выше
+  WORDPRESS_CONFIG_EXTRA: |
+    foreach ( array( 'SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASS', 'SMTP_SECURE', 'MAIL_FROM', 'LEAD_TO', 'CAPTCHA_SITEKEY', 'CAPTCHA_SECRET' ) as $$abr_key ) {
+      define( 'ABR_' . $$abr_key, (string) getenv( 'ABR_' . $$abr_key ) );
+    }
+
 services:
   db:
     image: mariadb:11
@@ -18,12 +41,7 @@ services:
       - db
     ports:
       - "8080:80"
-    environment:
-      WORDPRESS_DB_HOST: db
-      WORDPRESS_DB_NAME: ${DB_NAME}
-      WORDPRESS_DB_USER: ${DB_USER}
-      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
-      WORDPRESS_DEBUG: 1
+    environment: *wp-env
     volumes:
       - wp_data:/var/www/html
       # тема с диска, правки видны сразу
@@ -39,6 +57,13 @@ services:
     environment:
       PMA_HOST: db
 
+  # перехват писем: http://localhost:8025
+  mailpit:
+    image: axllent/mailpit
+    restart: unless-stopped
+    ports:
+      - "8025:8025"
+
   # wp-cli: docker compose run --rm cli wp ...
   cli:
     image: wordpress:cli-php8.3
@@ -47,11 +72,7 @@ services:
     depends_on:
       - db
       - wordpress
-    environment:
-      WORDPRESS_DB_HOST: db
-      WORDPRESS_DB_NAME: ${DB_NAME}
-      WORDPRESS_DB_USER: ${DB_USER}
-      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+    environment: *wp-env
     volumes:
       - wp_data:/var/www/html
       - ./abr-pravo:/var/www/html/wp-content/themes/abr-pravo

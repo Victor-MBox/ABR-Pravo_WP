@@ -29,9 +29,12 @@ function abr_enqueue_assets() {
 		'abr-main',
 		'abrData',
 		array(
-			'assetsUrl' => $uri . '/',
-			'services'  => abr_services_data(),
-			'letters'   => abr_letters_data(),
+			'assetsUrl'  => $uri . '/',
+			'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
+			'nonce'      => wp_create_nonce( 'abr_lead' ),
+			'captchaKey' => abr_config( 'ABR_CAPTCHA_SITEKEY' ),
+			'services'   => abr_services_data(),
+			'letters'    => abr_letters_data(),
 		)
 	);
 }

@@ -11,6 +11,7 @@ docker compose up -d
 
 - сайт — http://localhost:8080
 - phpMyAdmin — http://localhost:8081 (логин и пароль из `.env`)
+- почта — http://localhost:8025 (Mailpit ловит все письма, наружу ничего не уходит)
 
 При первом входе пройти установку WordPress, включить тему «АБР Право» во «Внешний вид → Темы» и поставить плагин Advanced Custom Fields (бесплатный).
 
@@ -33,6 +34,25 @@ docker compose run --rm cli wp eval-file /seed/seed.php
 - «Услуги», «Вопросы», «Письма» — содержимое соответствующих секций главной. Порядок задаётся полем «Порядок» у записи. У услуги с миниатюрой карточка широкая, с фото;
 - «Внешний вид → Меню»: меню из произвольных ссылок на якоря (`#services`, `#prices` и т. д.), назначить в области «Меню в шапке» и «Меню в подвале». Пока меню не назначено, выводятся пункты по умолчанию.
 
+## Заявки
+
+Форма отправляется на `admin-ajax.php` (действие `abr_lead`). Заявка сначала сохраняется в админке в разделе «Заявки», потом уходит письмо; в колонке «Письмо» видно, ушло оно или нет.
+
+Настройки почты и капчи — в `.env`, оттуда они попадают константами в `wp-config.php`:
+
+| Переменная | Что это |
+|---|---|
+| `SMTP_HOST`, `SMTP_PORT` | сервер и порт; локально `mailpit` и `1025` |
+| `SMTP_USER`, `SMTP_PASS` | логин и пароль ящика; локально пусто |
+| `SMTP_SECURE` | `ssl` для порта 465, `tls` для 587, локально пусто |
+| `MAIL_FROM` | адрес отправителя, должен совпадать с ящиком |
+| `LEAD_TO` | получатели заявок через запятую |
+| `CAPTCHA_SITEKEY`, `CAPTCHA_SECRET` | ключи Yandex SmartCaptcha, пусто — капча выключена |
+
+После правки `.env`: `docker compose up -d`.
+
+На хостинге без Docker те же константы (`ABR_SMTP_HOST`, `ABR_SMTP_PASS` и т. д.) прописываются в `wp-config.php` руками.
+
 ## Стили
 
 Исходники — `abr-pravo/assets/scss`, собранный файл — `abr-pravo/assets/css/main.css` (лежит в репозитории, тема работает без сборки).
@@ -49,7 +69,7 @@ npm run watch     # пересборка при правках
 ## Структура
 
 ```
-docker-compose.yml   wordpress + mariadb + phpmyadmin + wp-cli
+docker-compose.yml   wordpress + mariadb + phpmyadmin + mailpit + wp-cli
 seed/                начальное наполнение: seed.php, data.json, файлы
 abr-pravo/           тема
   style.css          шапка темы
@@ -61,6 +81,7 @@ abr-pravo/           тема
     helpers.php      хелперы
     setup.php        поддержка темы, меню
     post-types.php   услуги, вопросы, письма
+    form-handler.php заявки: ajax, письмо, запись в админке
     enqueue.php      стили и скрипты, данные для js
   acf-json/          группы полей ACF
   template-parts/
